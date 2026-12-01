@@ -50,7 +50,7 @@ Additional capabilities:
 |---|---|
 | PrestaShop | 8.0.0 - 9.x |
 | PHP | >= 7.4 |
-| kwtSMS account | [Sign up at kwtsms.com](https://www.kwtsms.com) |
+| kwtSMS account | [Sign up at kwtsms.com](https://www.kwtsms.com/cportal/signup/?utm_source=prestashop&utm_medium=readme&utm_campaign=integrations) |
 
 ## Installation
 
