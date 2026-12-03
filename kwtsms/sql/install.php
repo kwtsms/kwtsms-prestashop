@@ -12,6 +12,7 @@
 
 $sql = array();
 
+// 2026-12-03 21:58 +03: points_charged decimal(12,4) for decimal credits; upgrade/upgrade-1.0.2.php alters old installs (#2172)
 $sql[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'kwtsms_log` (
     `id_kwtsms_log` int(11) NOT NULL AUTO_INCREMENT,
     `recipient` varchar(20) NOT NULL,
@@ -26,7 +27,7 @@ $sql[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'kwtsms_log` (
     `error_message` varchar(255) DEFAULT NULL,
     `api_response` text DEFAULT NULL,
     `msg_id` varchar(64) DEFAULT NULL,
-    `points_charged` int(11) NOT NULL DEFAULT 0,
+    `points_charged` decimal(12,4) NOT NULL DEFAULT 0,
     `test_mode` tinyint(1) NOT NULL DEFAULT 0,
     `batch_id` varchar(36) DEFAULT NULL,
     `date_add` datetime NOT NULL,
