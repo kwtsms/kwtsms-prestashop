@@ -14,6 +14,10 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- The SMS log keeps decimal credit values from the kwtSMS API (for example 1.5); before, they were saved as whole numbers. Existing log rows are kept.
+
 ## [1.0.1] - 2026-11-07
 
 ### Added

@@ -33,7 +33,7 @@ class KwtsmsLogger
      *   - error_message (string|null): error description
      *   - api_response (string|null): raw JSON response
      *   - msg_id (string|null): API message ID
-     *   - points_charged (int): credits used
+     *   - points_charged (float): credits used
      *   - test_mode (int): 1 if test mode
      *   - batch_id (string|null): UUID for bulk sends
      *
@@ -75,7 +75,8 @@ class KwtsmsLogger
             'error_message' => $entry['error_message'] ? pSQL($entry['error_message']) : null,
             'api_response' => $entry['api_response'] ? pSQL($entry['api_response']) : null,
             'msg_id' => $entry['msg_id'] ? pSQL($entry['msg_id']) : null,
-            'points_charged' => (int) $entry['points_charged'],
+            // 2026-12-03 21:58 +03: float, decimal credits (#2172)
+            'points_charged' => (float) $entry['points_charged'],
             'test_mode' => (int) $entry['test_mode'],
             'batch_id' => $entry['batch_id'] ? pSQL($entry['batch_id']) : null,
             'date_add' => pSQL($entry['date_add']),

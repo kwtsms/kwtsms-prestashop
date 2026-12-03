@@ -196,7 +196,8 @@ class KwtsmsSender
                         'status' => 'sent',
                         'api_response' => json_encode($apiResult),
                         'msg_id' => isset($apiResult['msg-id']) ? $apiResult['msg-id'] : null,
-                        'points_charged' => isset($apiResult['points-charged']) ? (int) $apiResult['points-charged'] : 0,
+                        // 2026-12-03 21:58 +03: float, the API may return decimal credits (#2172)
+                        'points_charged' => isset($apiResult['points-charged']) ? (float) $apiResult['points-charged'] : 0,
                         'test_mode' => $testMode,
                         'batch_id' => $batchId,
                     ));
