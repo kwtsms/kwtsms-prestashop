@@ -4,6 +4,7 @@
  * Renders: Admin phones input, integrations toggle table,
  * and low stock threshold field.
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 {* Flash messages *}
 {if isset($settings_message)}
@@ -69,12 +70,12 @@
                 </td>
                 <td>
                   {if $integ.recipient_type == 'customer'}
-                    <span class="label" style="background-color: #79CCF2;">{l s='Customer' mod='kwtsms'}</span>
+                    <span class="label" style="background-color: var(--kwtsms-blue, #79CCF2);">{l s='Customer' mod='kwtsms'}</span>
                   {elseif $integ.recipient_type == 'admin'}
-                    <span class="label" style="background-color: #FFA200;">{l s='Admin' mod='kwtsms'}</span>
+                    <span class="label" style="background-color: var(--kwtsms-orange, #FFA200);">{l s='Admin' mod='kwtsms'}</span>
                   {elseif $integ.recipient_type == 'both'}
-                    <span class="label" style="background-color: #79CCF2;">{l s='Customer' mod='kwtsms'}</span>
-                    <span class="label" style="background-color: #FFA200;">{l s='Admin' mod='kwtsms'}</span>
+                    <span class="label" style="background-color: var(--kwtsms-blue, #79CCF2);">{l s='Customer' mod='kwtsms'}</span>
+                    <span class="label" style="background-color: var(--kwtsms-orange, #FFA200);">{l s='Admin' mod='kwtsms'}</span>
                   {/if}
                 </td>
                 <td>
@@ -111,7 +112,7 @@
         </table>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="background-color: #FFA200; border-color: #FFA200; margin-top: 10px;">
+      <button type="submit" class="btn btn-primary" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200); margin-top: 10px;">
         <i class="icon-save"></i> {l s='Save Settings' mod='kwtsms'}
       </button>
     </div>

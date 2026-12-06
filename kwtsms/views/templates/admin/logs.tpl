@@ -4,6 +4,7 @@
  * Renders: Filter bar, log results table with pagination,
  * and Clear All Logs button.
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 {* Flash messages *}
 {if isset($logs_message)}
@@ -78,7 +79,7 @@
         <div class="col-md-2">
           <div class="form-group">
             <label>&nbsp;</label>
-            <button type="submit" class="btn btn-primary btn-block" style="background-color: #FFA200; border-color: #FFA200;">
+            <button type="submit" class="btn btn-primary btn-block" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200);">
               <i class="icon-search"></i> {l s='Filter' mod='kwtsms'}
             </button>
           </div>
@@ -94,7 +95,7 @@
 <div class="panel">
   <div class="panel-heading">
     <i class="icon-list"></i> {l s='SMS Logs' mod='kwtsms'}
-    <span class="badge" style="background-color: #FFA200; margin-left: 8px;">{$logs_total|intval}</span>
+    <span class="badge" style="background-color: var(--kwtsms-orange, #FFA200); margin-left: 8px;">{$logs_total|intval}</span>
 
     {* Clear All button *}
     <form method="post" action="{$admin_link|escape:'html':'UTF-8'}&amp;tab=logs"

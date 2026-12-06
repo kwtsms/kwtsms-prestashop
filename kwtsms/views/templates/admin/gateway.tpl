@@ -4,6 +4,7 @@
  * Renders: Connection card, Configuration card (when connected),
  * Cron card, and Test SMS card.
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 {* Flash messages *}
 {if isset($gateway_message)}
@@ -46,7 +47,7 @@
         <div class="col-md-2">
           <div class="form-group">
             <label>&nbsp;</label>
-            <button type="submit" class="btn btn-primary btn-block" style="background-color: #FFA200; border-color: #FFA200;">
+            <button type="submit" class="btn btn-primary btn-block" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200);">
               <i class="icon-link"></i> {l s='Connect' mod='kwtsms'}
             </button>
           </div>
@@ -147,7 +148,7 @@
 
       <div class="row" style="margin-top: 15px;">
         <div class="col-md-12">
-          <button type="submit" class="btn btn-primary" style="background-color: #FFA200; border-color: #FFA200;">
+          <button type="submit" class="btn btn-primary" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200);">
             <i class="icon-save"></i> {l s='Save Configuration' mod='kwtsms'}
           </button>
 
@@ -235,7 +236,7 @@
         </div>
       </div>
 
-      <button type="submit" class="btn btn-primary" style="background-color: #FFA200; border-color: #FFA200;">
+      <button type="submit" class="btn btn-primary" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200);">
         <i class="icon-envelope"></i> {l s='Send Test SMS' mod='kwtsms'}
       </button>
     </form>

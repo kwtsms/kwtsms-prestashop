@@ -3,6 +3,7 @@
  *
  * Renders: Template list table and edit form (when ?edit_template=ID).
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 {* Flash messages *}
 {if isset($templates_message)}
@@ -63,7 +64,7 @@
       </div>
 
       <div style="margin-top: 15px;">
-        <button type="submit" class="btn btn-primary" style="background-color: #FFA200; border-color: #FFA200;">
+        <button type="submit" class="btn btn-primary" style="background-color: var(--kwtsms-orange, #FFA200); border-color: var(--kwtsms-orange, #FFA200);">
           <i class="icon-save"></i> {l s='Save Template' mod='kwtsms'}
         </button>
         <a href="{$admin_link|escape:'html':'UTF-8'}&amp;tab=templates" class="btn btn-default" style="margin-left: 10px;">
@@ -108,9 +109,9 @@
               </td>
               <td>
                 {if $tpl.recipient_type == 'customer'}
-                  <span class="label" style="background-color: #79CCF2;">{l s='Customer' mod='kwtsms'}</span>
+                  <span class="label" style="background-color: var(--kwtsms-blue, #79CCF2);">{l s='Customer' mod='kwtsms'}</span>
                 {elseif $tpl.recipient_type == 'admin'}
-                  <span class="label" style="background-color: #FFA200;">{l s='Admin' mod='kwtsms'}</span>
+                  <span class="label" style="background-color: var(--kwtsms-orange, #FFA200);">{l s='Admin' mod='kwtsms'}</span>
                 {/if}
               </td>
               <td>
@@ -138,18 +139,18 @@
   }
   .kwtsms-chip {
     display: inline-block;
-    background: #f0f0f0;
-    border: 1px solid #ddd;
+    background: var(--kwtsms-chip-bg, #f0f0f0);
+    border: 1px solid var(--kwtsms-border, #ddd);
     border-radius: 3px;
     padding: 2px 8px;
     margin: 2px 4px 2px 0;
     font-size: 12px;
     font-family: monospace;
-    color: #555;
+    color: var(--kwtsms-text-soft, #555);
     cursor: default;
   }
   .kwtsms-chip:hover {
-    background: #e8e8e8;
-    border-color: #ccc;
+    background: var(--kwtsms-chip-hover-bg, #e8e8e8);
+    border-color: var(--kwtsms-border-strong, #ccc);
   }
 </style>
