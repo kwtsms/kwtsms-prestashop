@@ -16,6 +16,7 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ### Changed
 
+- Arabic: Sender ID wording matches the kwtSMS portal.
 - All colours of the module screens are now theme variables with the same default look, so a back-office theme can restyle them.
 
 ### Fixed

@@ -12,6 +12,7 @@
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0
  */
 
+// 2026-12-06 11:08 +03: Sender ID AR term (اسم المرسل), kwtsms-terms
 global $_MODULE;
 $_MODULE = [];
 
@@ -74,7 +75,7 @@ $_MODULE['<{kwtsms}prestashop>dashboard_99a808d8d16122d70e44bd7f709d30fb'] = 'ا
 $_MODULE['<{kwtsms}prestashop>dashboard_bb8985c9a93d30135e0a662d77228e87'] = 'آخر تحديث:';
 $_MODULE['<{kwtsms}prestashop>dashboard_45763fe019217d08c8c9463f0ae7b210'] = 'لم تتم المزامنة';
 $_MODULE['<{kwtsms}prestashop>dashboard_63a6a88c066880c5ac42394a22803ca6'] = 'تحديث';
-$_MODULE['<{kwtsms}prestashop>dashboard_4d6760bcc1bb1076ff474030f9dedcfd'] = 'معرّف المرسل';
+$_MODULE['<{kwtsms}prestashop>dashboard_4d6760bcc1bb1076ff474030f9dedcfd'] = 'اسم المرسل';
 $_MODULE['<{kwtsms}prestashop>dashboard_9ba66a9f92056682b7d86a38b4bc18c0'] = 'غير محدد';
 $_MODULE['<{kwtsms}prestashop>dashboard_fdb6ac59b0b550a5a1a3c27de1341d8e'] = 'الدولة الافتراضية';
 $_MODULE['<{kwtsms}prestashop>dashboard_d0fe098a81e397187c3ce753395a2450'] = 'نشاط SMS';
@@ -95,8 +96,8 @@ $_MODULE['<{kwtsms}prestashop>gateway_49ab28040dfa07f53544970c6d147e1e'] = 'ات
 $_MODULE['<{kwtsms}prestashop>gateway_094cffb0d628512d6970ca8ab3b3e601'] = 'متصل. الرصيد:';
 $_MODULE['<{kwtsms}prestashop>gateway_766a5d9342c36f103be3a60204a3e9ea'] = 'وحدة.';
 $_MODULE['<{kwtsms}prestashop>gateway_86eee1332f4618090015fc3d5fbd1d73'] = 'إعدادات البوابة';
-$_MODULE['<{kwtsms}prestashop>gateway_4d6760bcc1bb1076ff474030f9dedcfd'] = 'معرّف المرسل';
-$_MODULE['<{kwtsms}prestashop>gateway_d8d0f5d307750dca2116a62c78a0334d'] = 'اختر معرّف المرسل المعتمد من kwtSMS.';
+$_MODULE['<{kwtsms}prestashop>gateway_4d6760bcc1bb1076ff474030f9dedcfd'] = 'اسم المرسل';
+$_MODULE['<{kwtsms}prestashop>gateway_d8d0f5d307750dca2116a62c78a0334d'] = 'اختر اسم المرسل المعتمد من kwtSMS.';
 $_MODULE['<{kwtsms}prestashop>gateway_e1c3cc6098ec9e2dadbf3be597dd1126'] = 'رمز الدولة الافتراضي';
 $_MODULE['<{kwtsms}prestashop>gateway_18d35ff8d3743a45042b88c0fa2b5743'] = 'أرقام الهاتف بدون رمز دولة ستستخدم هذا البادئة.';
 $_MODULE['<{kwtsms}prestashop>gateway_5d3f9b0a59007e5344bf25d7fbbcfa30'] = 'تفعيل إرسال SMS';
@@ -108,7 +109,7 @@ $_MODULE['<{kwtsms}prestashop>gateway_c22c01e4cc14886b34574abb0ff56d25'] = 'يس
 $_MODULE['<{kwtsms}prestashop>gateway_08580e93520802cb11555ba3d1a7b842'] = 'حفظ الإعدادات';
 $_MODULE['<{kwtsms}prestashop>gateway_c889af2c00ae09f810892748bc6b9864'] = 'تحديث الرصيد';
 $_MODULE['<{kwtsms}prestashop>gateway_78462d43927b01e5024daa672a12f0a7'] = 'مزامنة Cron';
-$_MODULE['<{kwtsms}prestashop>gateway_0dfc0b9e5b9a16f89093abd05ed84b6a'] = 'أضف هذا الرابط إلى جدول المهام لمزامنة الرصيد ومعرفات المرسل والتغطية يوميا:';
+$_MODULE['<{kwtsms}prestashop>gateway_0dfc0b9e5b9a16f89093abd05ed84b6a'] = 'أضف هذا الرابط إلى جدول المهام لمزامنة الرصيد وأسماء المرسل والتغطية يوميا:';
 $_MODULE['<{kwtsms}prestashop>gateway_5fb63579fc981698f97d55bfecb213ea'] = 'نسخ';
 $_MODULE['<{kwtsms}prestashop>gateway_b8cd6ce019451230bc418ead0d72bdd4'] = 'الجدول الموصى به: مرة يوميا. مثال:';
 $_MODULE['<{kwtsms}prestashop>gateway_aa33b3be2992b456e41dac5007c43ad5'] = 'إرسال SMS تجريبية';
@@ -186,7 +187,7 @@ $_MODULE['<{kwtsms}prestashop>help_98f770b0af18ca763421bac22b4b6805'] = 'الم�
 $_MODULE['<{kwtsms}prestashop>help_1115b855bb2a508bc2ca0609cc2d0f65'] = 'التكامل';
 $_MODULE['<{kwtsms}prestashop>help_b5a7adde1af5c87d7fd797b6245c2a39'] = 'الوصف';
 $_MODULE['<{kwtsms}prestashop>help_5959cf158e76f7c6f27bff2917ee05b1'] = 'المستلمون';
-$_MODULE['<{kwtsms}prestashop>help_6da36ae9bc80dfac89d83230311d8a72'] = 'حول معرّفات المرسل';
+$_MODULE['<{kwtsms}prestashop>help_6da36ae9bc80dfac89d83230311d8a72'] = 'حول أسماء المرسل';
 $_MODULE['<{kwtsms}prestashop>help_03a36f89aad8dd8286bc5fe6692cbbeb'] = 'وضع الاختبار';
 $_MODULE['<{kwtsms}prestashop>help_5c28108cc6e9ebe9230a49f7c9204093'] = 'معلومات الموديول';
 $_MODULE['<{kwtsms}prestashop>help_db5eb84117d06047c97c9a0191b5fffe'] = 'الدعم';
