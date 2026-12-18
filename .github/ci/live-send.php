@@ -1,8 +1,6 @@
 <?php
 /**
  * FILE:      .github/ci/live-send.php
- * CREATED:   2026-11-07 18:06 +03
- * TASK:      prestashop-ci-install
  * AUTHOR:    M Alhassoun
  * WHAT:      Inside the PrestaShop container: connects the module's gateway with the CI account, turns sending and test
  *            mode on, sends one SMS through KwtsmsSender::send() to KWTSMS_TEST_NUMBER, checks the log row is test mode.

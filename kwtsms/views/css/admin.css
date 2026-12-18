@@ -20,6 +20,33 @@
   --kwtsms-orange: #FFA200;
   --kwtsms-blue:   #79CCF2;
   --kwtsms-text:   #434345;
+  /* every colour of this file is a token; today's light values, so the look is unchanged.
+     The PrestaShop back office (8.x, 9.x) has no dark mode (Bootstrap 4 theme, no data-bs-theme), so there is
+     deliberately no prefers-color-scheme block: a dark panel inside a light admin would be wrong. A future host
+     dark mode only needs to override these tokens. */
+  --kwtsms-surface: #fff;
+  --kwtsms-surface-alt: #f9f9f9;
+  --kwtsms-note-bg: #fff8ee;
+  --kwtsms-chip-bg: #f0f0f0;
+  --kwtsms-chip-hover-bg: #e8e8e8;
+  --kwtsms-border: #ddd;
+  --kwtsms-border-strong: #ccc;
+  --kwtsms-border-dotted: #bbb;
+  --kwtsms-text-strong: #333;
+  --kwtsms-text-soft: #555;
+  --kwtsms-text-mid: #666;
+  --kwtsms-text-dim: #777;
+  --kwtsms-text-faint: #888;
+  --kwtsms-text-muted: #999;
+  --kwtsms-text-subtle: #aaa;
+  --kwtsms-ok: #27ae60;
+  --kwtsms-ok-border: #219a52;
+  --kwtsms-danger: #e74c3c;
+  --kwtsms-warn: #f39c12;
+  --kwtsms-orange-hover: #e69200;
+  --kwtsms-orange-hover-border: #d98b00;
+  --kwtsms-on-fill: #fff; /* white text on the saturated fills above, same in both modes */
+  --kwtsms-shadow: rgba(0, 0, 0, 0.08);
 }
 
 /* ============================================================
@@ -34,7 +61,7 @@
    Module Header Bar
    ============================================================ */
 .kwtsms-header {
-  background: #fff;
+  background: var(--kwtsms-surface, #fff);
   border-left: 4px solid var(--kwtsms-orange);
   padding: 14px 20px;
   margin-bottom: 20px;
@@ -45,8 +72,8 @@
       -ms-flex-align: center;
           align-items: center;
   gap: 12px;
-  -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  -webkit-box-shadow: 0 1px 3px var(--kwtsms-shadow, rgba(0, 0, 0, 0.08));
+          box-shadow: 0 1px 3px var(--kwtsms-shadow, rgba(0, 0, 0, 0.08));
 }
 
 .kwtsms-header .kwtsms-logo {
@@ -59,21 +86,21 @@
   font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
-  color: #333;
+  color: var(--kwtsms-text-strong, #333);
   letter-spacing: 0.3px;
 }
 
 .kwtsms-header .kwtsms-version {
   margin-left: auto;
   font-size: 12px;
-  color: #999;
+  color: var(--kwtsms-text-muted, #999);
 }
 
 /* ============================================================
    Tab Navigation Bar
    ============================================================ */
 .kwtsms-tabs {
-  background: #fff;
+  background: var(--kwtsms-surface, #fff);
   border-bottom: 3px solid var(--kwtsms-orange);
   margin-bottom: 20px;
   padding: 0;
@@ -88,7 +115,7 @@
 .kwtsms-tabs .nav-tabs > li > a {
   border-radius: 0;
   border: none;
-  color: #555;
+  color: var(--kwtsms-text-soft, #555);
   font-family: Montserrat, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 600;
   font-size: 13px;
@@ -123,7 +150,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #aaa;
+  color: var(--kwtsms-text-subtle, #aaa);
   margin: 20px 0 10px;
 }
 
@@ -137,12 +164,12 @@
 }
 
 .kwtsms-status-cards .panel-heading {
-  background: #f9f9f9;
+  background: var(--kwtsms-surface-alt, #f9f9f9);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #777;
+  color: var(--kwtsms-text-dim, #777);
   padding: 8px 14px;
 }
 
@@ -159,7 +186,7 @@
 .kwtsms-status-cards .panel-body .status-sub {
   display: block;
   font-size: 11px;
-  color: #aaa;
+  color: var(--kwtsms-text-subtle, #aaa);
   font-weight: 400;
   margin-top: 2px;
 }
@@ -182,12 +209,12 @@
 }
 
 .kwtsms-stats-cards .panel-heading {
-  background: #fff8ee;
+  background: var(--kwtsms-note-bg, #fff8ee);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #999;
+  color: var(--kwtsms-text-muted, #999);
   padding: 8px 14px;
 }
 
@@ -205,13 +232,13 @@
 }
 
 .kwtsms-stats-cards .stat-number.failed {
-  color: #e74c3c;
+  color: var(--kwtsms-danger, #e74c3c);
 }
 
 .kwtsms-stats-cards .stat-label {
   display: block;
   font-size: 12px;
-  color: #888;
+  color: var(--kwtsms-text-faint, #888);
   margin-top: 4px;
 }
 
@@ -220,8 +247,8 @@
    ============================================================ */
 .label-kwtsms-ok {
   display: inline-block;
-  background-color: #27ae60;
-  color: #fff;
+  background-color: var(--kwtsms-ok, #27ae60);
+  color: var(--kwtsms-on-fill, #fff);
   padding: 3px 8px;
   border-radius: 3px;
   font-size: 12px;
@@ -231,8 +258,8 @@
 
 .label-kwtsms-err {
   display: inline-block;
-  background-color: #e74c3c;
-  color: #fff;
+  background-color: var(--kwtsms-danger, #e74c3c);
+  color: var(--kwtsms-on-fill, #fff);
   padding: 3px 8px;
   border-radius: 3px;
   font-size: 12px;
@@ -242,8 +269,8 @@
 
 .label-kwtsms-warn {
   display: inline-block;
-  background-color: #f39c12;
-  color: #fff;
+  background-color: var(--kwtsms-warn, #f39c12);
+  color: var(--kwtsms-on-fill, #fff);
   padding: 3px 8px;
   border-radius: 3px;
   font-size: 12px;
@@ -254,7 +281,7 @@
 .label-kwtsms-info {
   display: inline-block;
   background-color: var(--kwtsms-blue);
-  color: #fff;
+  color: var(--kwtsms-on-fill, #fff);
   padding: 3px 8px;
   border-radius: 3px;
   font-size: 12px;
@@ -297,14 +324,14 @@
 
 .kwtsms-chip {
   display: inline-block;
-  background: #f0f0f0;
-  border: 1px solid #ddd;
+  background: var(--kwtsms-chip-bg, #f0f0f0);
+  border: 1px solid var(--kwtsms-border, #ddd);
   border-radius: 3px;
   padding: 2px 8px;
   margin: 2px 4px 2px 0;
   font-size: 12px;
   font-family: 'Courier New', Courier, monospace;
-  color: #555;
+  color: var(--kwtsms-text-soft, #555);
   cursor: default;
   -webkit-user-select: all;
       -ms-user-select: all;
@@ -312,8 +339,8 @@
 }
 
 .kwtsms-chip:hover {
-  background: #e8e8e8;
-  border-color: #ccc;
+  background: var(--kwtsms-chip-hover-bg, #e8e8e8);
+  border-color: var(--kwtsms-border-strong, #ccc);
 }
 
 /* ============================================================
@@ -338,21 +365,21 @@ textarea[dir="rtl"] {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  color: #666;
-  background: #f9f9f9;
+  color: var(--kwtsms-text-mid, #666);
+  background: var(--kwtsms-surface-alt, #f9f9f9);
 }
 
 /* Date column: no wrapping */
 .kwtsms-wrapper .table td.kwtsms-col-date {
   white-space: nowrap;
   font-size: 12px;
-  color: #888;
+  color: var(--kwtsms-text-faint, #888);
 }
 
 /* Message truncation tooltip cue */
 .kwtsms-wrapper .table td span[title] {
   cursor: help;
-  border-bottom: 1px dotted #bbb;
+  border-bottom: 1px dotted var(--kwtsms-border-dotted, #bbb);
 }
 
 /* ============================================================
@@ -361,12 +388,12 @@ textarea[dir="rtl"] {
 .kwtsms-wrapper .pagination > li > a,
 .kwtsms-wrapper .pagination > li > span {
   color: var(--kwtsms-orange);
-  border-color: #ddd;
+  border-color: var(--kwtsms-border, #ddd);
 }
 
 .kwtsms-wrapper .pagination > li > a:hover,
 .kwtsms-wrapper .pagination > li > span:hover {
-  background-color: #fff8ee;
+  background-color: var(--kwtsms-note-bg, #fff8ee);
   border-color: var(--kwtsms-orange);
   color: var(--kwtsms-orange);
 }
@@ -377,7 +404,7 @@ textarea[dir="rtl"] {
 .kwtsms-wrapper .pagination > .active > span {
   background-color: var(--kwtsms-orange);
   border-color: var(--kwtsms-orange);
-  color: #fff;
+  color: var(--kwtsms-on-fill, #fff);
 }
 
 /* ============================================================
@@ -395,23 +422,23 @@ textarea[dir="rtl"] {
 .kwtsms-wrapper .btn-primary {
   background-color: var(--kwtsms-orange);
   border-color: var(--kwtsms-orange);
-  color: #fff;
+  color: var(--kwtsms-on-fill, #fff);
 }
 
 .kwtsms-wrapper .btn-primary:hover,
 .kwtsms-wrapper .btn-primary:focus,
 .kwtsms-wrapper .btn-primary:active {
-  background-color: #e69200;
-  border-color: #d98b00;
-  color: #fff;
+  background-color: var(--kwtsms-orange-hover, #e69200);
+  border-color: var(--kwtsms-orange-hover-border, #d98b00);
+  color: var(--kwtsms-on-fill, #fff);
 }
 
 /* ============================================================
    Cron URL Input (Gateway tab)
    ============================================================ */
 .kwtsms-wrapper .input-group .form-control[readonly] {
-  background-color: #f9f9f9;
-  color: #555;
+  background-color: var(--kwtsms-surface-alt, #f9f9f9);
+  color: var(--kwtsms-text-soft, #555);
   font-family: 'Courier New', Courier, monospace;
   font-size: 12px;
 }
@@ -420,9 +447,9 @@ textarea[dir="rtl"] {
    Copy button feedback state
    ============================================================ */
 .kwtsms-wrapper .btn-copy-success {
-  background-color: #27ae60;
-  border-color: #219a52;
-  color: #fff;
+  background-color: var(--kwtsms-ok, #27ae60);
+  border-color: var(--kwtsms-ok-border, #219a52);
+  color: var(--kwtsms-on-fill, #fff);
 }
 
 /* ============================================================

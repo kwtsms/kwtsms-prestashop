@@ -3,6 +3,7 @@
  *
  * Static HTML content with setup guide, features, and support links.
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 <div class="row">
   <div class="col-md-8">
@@ -148,7 +149,7 @@
   <div class="col-md-4">
 
     {* Module Info *}
-    <div class="panel" style="border-top: 3px solid #FFA200;">
+    <div class="panel" style="border-top: 3px solid var(--kwtsms-orange, #FFA200);">
       <div class="panel-heading">
         <i class="icon-info-circle"></i> {l s='Module Info' mod='kwtsms'}
       </div>
@@ -161,7 +162,7 @@
     </div>
 
     {* Support *}
-    <div class="panel" style="border-top: 3px solid #79CCF2;">
+    <div class="panel" style="border-top: 3px solid var(--kwtsms-blue, #79CCF2);">
       <div class="panel-heading">
         <i class="icon-life-ring"></i> {l s='Support' mod='kwtsms'}
       </div>

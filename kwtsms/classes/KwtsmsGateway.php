@@ -27,8 +27,8 @@ class KwtsmsGateway
 
     /**
      * App token for the kwtSMS User-Agent: "kwtsms-prestashop/<module version>".
-     * 2026-11-05 14:59 +03: added so kwtSMS can count accounts per integration (name and version only,
-     * no personal data); the version is the module's own $this->version, #939.
+     * added so kwtSMS can count accounts per integration (name and version only,
+     * no personal data); the version is the module's own $this->version.
      *
      * @return string
      */
@@ -60,8 +60,8 @@ class KwtsmsGateway
             return null;
         }
 
-        // 2026-11-05 14:59 +03: 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
-        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument, #939.
+        // 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
+        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument.
         $this->client = new KwtSMS($username, $password, $senderId, $testMode, 'kwtsms.log', self::appName());
 
         return $this->client;
@@ -81,8 +81,8 @@ class KwtsmsGateway
         $senderId = Configuration::get('KWTSMS_SENDER_ID');
         $testMode = (bool) Configuration::get('KWTSMS_TEST_MODE');
 
-        // 2026-11-05 14:59 +03: 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
-        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument, #939.
+        // 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
+        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument.
         $tempClient = new KwtSMS($username, $password, $senderId, $testMode, 'kwtsms.log', self::appName());
 
         try {

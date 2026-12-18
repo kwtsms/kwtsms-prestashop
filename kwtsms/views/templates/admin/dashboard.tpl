@@ -5,6 +5,7 @@
  * Renders the tab navigation bar and injects {$tab_content}.
  * When current_tab == 'dashboard', also renders status and stats cards.
  *}
+{* 2026-12-06 08:25 +03: colour literals replaced by var(--kwtsms-*, light value) tokens from views/css/admin.css; look unchanged, #2225 *}
 
 <style>
   :root {
@@ -14,7 +15,7 @@
 
   /* Tab navigation */
   .kwtsms-tabs {
-    background: #fff;
+    background: var(--kwtsms-surface, #fff);
     border-bottom: 3px solid var(--kwtsms-orange);
     margin-bottom: 20px;
     padding: 0;
@@ -27,7 +28,7 @@
   .kwtsms-tabs .nav-tabs > li > a {
     border-radius: 0;
     border: none;
-    color: #555;
+    color: var(--kwtsms-text-soft, #555);
     font-weight: 600;
     padding: 14px 20px;
     transition: color 0.2s, border-bottom 0.2s;
@@ -50,14 +51,14 @@
 
   /* Module header bar */
   .kwtsms-header {
-    background: #fff;
+    background: var(--kwtsms-surface, #fff);
     border-left: 4px solid var(--kwtsms-orange);
     padding: 14px 20px;
     margin-bottom: 20px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 3px var(--kwtsms-shadow, rgba(0,0,0,0.08));
   }
   .kwtsms-header .kwtsms-logo {
     height: 32px;
@@ -67,13 +68,13 @@
     margin: 0;
     font-size: 18px;
     font-weight: 700;
-    color: #333;
+    color: var(--kwtsms-text-strong, #333);
     letter-spacing: 0.3px;
   }
   .kwtsms-header .kwtsms-version {
     margin-left: auto;
     font-size: 12px;
-    color: #999;
+    color: var(--kwtsms-text-muted, #999);
   }
 
   /* Status cards */
@@ -83,12 +84,12 @@
     margin-bottom: 15px;
   }
   .kwtsms-status-cards .panel-heading {
-    background: #f9f9f9;
+    background: var(--kwtsms-surface-alt, #f9f9f9);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #777;
+    color: var(--kwtsms-text-dim, #777);
     padding: 8px 14px;
   }
   .kwtsms-status-cards .panel-body {
@@ -104,7 +105,7 @@
   .kwtsms-status-cards .panel-body .status-sub {
     display: block;
     font-size: 11px;
-    color: #aaa;
+    color: var(--kwtsms-text-subtle, #aaa);
     font-weight: 400;
     margin-top: 2px;
   }
@@ -117,12 +118,12 @@
     text-align: center;
   }
   .kwtsms-stats-cards .panel-heading {
-    background: #fff8ee;
+    background: var(--kwtsms-note-bg, #fff8ee);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #999;
+    color: var(--kwtsms-text-muted, #999);
     padding: 8px 14px;
   }
   .kwtsms-stats-cards .panel-body {
@@ -138,33 +139,33 @@
   .kwtsms-stats-cards .stat-label {
     display: block;
     font-size: 12px;
-    color: #888;
+    color: var(--kwtsms-text-faint, #888);
     margin-top: 4px;
   }
   .kwtsms-stats-cards .stat-number.failed {
-    color: #e74c3c;
+    color: var(--kwtsms-danger, #e74c3c);
   }
 
   /* Labels */
   .label-kwtsms-ok {
-    background-color: #27ae60;
-    color: #fff;
+    background-color: var(--kwtsms-ok, #27ae60);
+    color: var(--kwtsms-on-fill, #fff);
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
     font-weight: 600;
   }
   .label-kwtsms-err {
-    background-color: #e74c3c;
-    color: #fff;
+    background-color: var(--kwtsms-danger, #e74c3c);
+    color: var(--kwtsms-on-fill, #fff);
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
     font-weight: 600;
   }
   .label-kwtsms-warn {
-    background-color: #f39c12;
-    color: #fff;
+    background-color: var(--kwtsms-warn, #f39c12);
+    color: var(--kwtsms-on-fill, #fff);
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
@@ -172,7 +173,7 @@
   }
   .label-kwtsms-info {
     background-color: var(--kwtsms-blue);
-    color: #fff;
+    color: var(--kwtsms-on-fill, #fff);
     padding: 3px 8px;
     border-radius: 3px;
     font-size: 12px;
@@ -185,7 +186,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #aaa;
+    color: var(--kwtsms-text-subtle, #aaa);
     margin: 20px 0 10px;
   }
 
@@ -269,7 +270,7 @@
         <div class="panel">
           <div class="panel-heading">{l s='Balance' mod='kwtsms'}</div>
           <div class="panel-body">
-            <span class="status-value" style="color: #FFA200;">{$balance|string_format:"%.2f"}</span>
+            <span class="status-value" style="color: var(--kwtsms-orange, #FFA200);">{$balance|string_format:"%.2f"}</span>
             {if $balance_updated}
               <span class="status-sub">{l s='Updated:' mod='kwtsms'} {$balance_updated}</span>
             {else}

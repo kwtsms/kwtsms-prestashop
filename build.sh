@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 # FILE:      build.sh
-# CREATED:   2026-11-06 01:07 +03
-# TASK:      ci-dryrun-all
 # AUTHOR:    M Alhassoun
 # WHAT:      Builds dist/kwtsms.zip, the installable PrestaShop module, from the committed tree with
 #            the composer runtime dependencies (vendor/) included and dev files left out.
