@@ -20,10 +20,10 @@
   --kwtsms-orange: #FFA200;
   --kwtsms-blue:   #79CCF2;
   --kwtsms-text:   #434345;
-  /* 2026-12-06 08:25 +03: every colour of this file is a token; today's light values, so the look is unchanged.
+  /* every colour of this file is a token; today's light values, so the look is unchanged.
      The PrestaShop back office (8.x, 9.x) has no dark mode (Bootstrap 4 theme, no data-bs-theme), so there is
      deliberately no prefers-color-scheme block: a dark panel inside a light admin would be wrong. A future host
-     dark mode only needs to override these tokens. #2225 */
+     dark mode only needs to override these tokens. */
   --kwtsms-surface: #fff;
   --kwtsms-surface-alt: #f9f9f9;
   --kwtsms-note-bg: #fff8ee;
@@ -32,12 +32,12 @@
   --kwtsms-border: #ddd;
   --kwtsms-border-strong: #ccc;
   --kwtsms-border-dotted: #bbb;
-  --kwtsms-text-strong: #333;
-  --kwtsms-text-soft: #555;
-  --kwtsms-text-mid: #666;
-  --kwtsms-text-dim: #777;
-  --kwtsms-text-faint: #888;
-  --kwtsms-text-muted: #999;
+  --kwtsms-text-strong:;
+  --kwtsms-text-soft:;
+  --kwtsms-text-mid:;
+  --kwtsms-text-dim:;
+  --kwtsms-text-faint:;
+  --kwtsms-text-muted:;
   --kwtsms-text-subtle: #aaa;
   --kwtsms-ok: #27ae60;
   --kwtsms-ok-border: #219a52;

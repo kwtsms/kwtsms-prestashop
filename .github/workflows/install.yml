@@ -1,6 +1,4 @@
 # FILE:      .github/workflows/install.yml
-# CREATED:   2026-11-07 18:06 +03
-# TASK:      prestashop-ci-install
 # AUTHOR:    M Alhassoun
 # WHAT:      Builds dist/kwtsms.zip with build.sh, installs it on a fresh PrestaShop 9.0 and 8.2 (official Docker
 #            images, MySQL 8) with the PrestaShop console, checks the module's tables, then on 9.0 sends one SMS through
@@ -8,7 +6,7 @@
 # WHY:       The module had no install test; the README claims PrestaShop 8.0 to 9.x.
 # USAGE:     Runs on pull requests to main and by hand (Actions > PrestaShop install > Run workflow).
 # DEPENDS:   Docker on the runner. Secrets KWTSMS_USERNAME, KWTSMS_PASSWORD, KWTSMS_TEST_NUMBER for the live step
-#            (skipped when absent). The 9.0 image auto-installs only with PS_FOLDER_ADMIN=admin-dev (lesson 2026-11-07).
+#            (skipped when absent). The 9.0 image auto-installs only with PS_FOLDER_ADMIN=admin-dev.
 name: PrestaShop install
 
 on:
@@ -28,7 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 2026-11-08 11:14 +03: 9.2 (current release, image 2026-10-23) added; weekly upstream check, compat
+          # 9.2 (current release) added; weekly upstream check, compat
           - ps: "9.2"
             live: false
           - ps: "9.0"

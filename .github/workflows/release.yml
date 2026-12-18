@@ -1,6 +1,4 @@
 # FILE:      .github/workflows/release.yml
-# CREATED:   2026-11-07 17:13 +03
-# TASK:      release-zips-ci (manager #1060 q1: a release must not need the maintainer laptop)
 # AUTHOR:    M Alhassoun
 # WHAT:      On a v* tag, runs build.sh (committed files + composer runtime vendor/, dev files left out) and attaches
 #            dist/kwtsms.zip to the GitHub release of that tag, creating it if needed. Pull requests only build it.

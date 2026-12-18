@@ -2,7 +2,7 @@
 /**
  * kwtSMS - upgrade to 1.0.2
  *
- * 2026-12-03 21:58 +03: points_charged becomes decimal(12,4) so decimal credits from the API are kept (#2172).
+ * points_charged becomes decimal(12,4) so decimal credits from the API are kept.
  * Existing rows keep their values. Runs once when the module files are newer than the installed version.
  *
  * @author    kwtSMS <support@kwtsms.com>
