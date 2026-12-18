@@ -178,7 +178,7 @@
           </li>
           <li style="margin-bottom: 8px;">
             <i class="icon-book"></i>
-            <a href="https://kwtsms.com/developers" target="_blank" rel="noopener">{l s='API Documentation' mod='kwtsms'}</a>
+            <a href="https://www.kwtsms.com/api-documentation.html" target="_blank" rel="noopener">{l s='API Documentation' mod='kwtsms'}</a>
           </li>
         </ul>
       </div>
