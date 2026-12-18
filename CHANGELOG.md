@@ -14,6 +14,8 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-20
+
 ### Changed
 
 - Arabic: Sender ID wording matches the kwtSMS portal.
