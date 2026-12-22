@@ -15,22 +15,10 @@
       </div>
       <div class="panel-body">
         <ol>
-          <li>
-            <strong>Create a kwtSMS account</strong> at
-            <a href="https://kwtsms.com" target="_blank" rel="noopener">kwtsms.com</a>
-            if you don't have one yet.
-          </li>
-          <li>
-            <strong>Get your API credentials</strong> from the kwtSMS dashboard. You will need your
-            API username and password.
-          </li>
-          <li>
-            <strong>Register a Sender ID</strong> through your kwtSMS account. Sender IDs must be
-            pre-approved before use.
-          </li>
-          <li>
-            <strong>Add credits</strong> to your kwtSMS account. SMS sending requires available credits.
-          </li>
+          <li>{l s='Create an account at kwtsms.com.' mod='kwtsms'}</li>
+          <li>{l s='In your kwtSMS account, open the API page and get your API username and API password.' mod='kwtsms'}</li>
+          <li>{l s='Register a Sender ID. It must be approved before you use it.' mod='kwtsms'}</li>
+          <li>{l s='Add credits to your account.' mod='kwtsms'}</li>
         </ol>
       </div>
     </div>
@@ -42,16 +30,13 @@
       </div>
       <div class="panel-body">
         <ol>
-          <li>Go to the <strong>Gateway</strong> tab and enter your API username and password.</li>
-          <li>Click <strong>Connect</strong>. The module will verify your credentials and fetch your balance, sender IDs, and coverage.</li>
-          <li>Select your preferred <strong>Sender ID</strong> from the dropdown.</li>
-          <li>Select the <strong>Default Country Code</strong> (e.g. +965 for Kuwait).</li>
-          <li>Enable <strong>SMS Sending</strong> (master switch).</li>
-          <li>Optionally enable <strong>Test Mode</strong> for initial testing (credits are recoverable).</li>
-          <li>Go to the <strong>Settings</strong> tab. Enter admin phone numbers for notification alerts.</li>
-          <li>Enable the integrations you want (order placed, status changes, etc.).</li>
-          <li>Go to the <strong>Templates</strong> tab to customize SMS messages in English and Arabic.</li>
-          <li>Set up the <strong>Cron URL</strong> from the Gateway tab to keep your balance and sender IDs in sync daily.</li>
+          <li>{l s='Open the Gateway tab, enter your API username and API password, then click Connect.' mod='kwtsms'}</li>
+          <li>{l s='Choose your Sender ID and the default country code (965 for Kuwait).' mod='kwtsms'}</li>
+          <li>{l s='Turn on Test Mode and SMS sending, save, then send a test SMS.' mod='kwtsms'}</li>
+          <li>{l s='Open the Settings tab, enter the admin phone numbers, and turn on the messages you want.' mod='kwtsms'}</li>
+          <li>{l s='Open the Templates tab to change the English and Arabic texts.' mod='kwtsms'}</li>
+          <li>{l s='Add the Cron URL from the Gateway tab to your server, so the balance and Sender IDs update every day.' mod='kwtsms'}</li>
+          <li>{l s='When the tests are fine, turn off Test Mode.' mod='kwtsms'}</li>
         </ol>
       </div>
     </div>
@@ -72,29 +57,29 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Order Placed</strong></td>
-              <td>SMS notification when a new order is placed in the shop.</td>
-              <td>Customer + Admin</td>
+              <td><strong>{l s='Order Placed' mod='kwtsms'}</strong></td>
+              <td>{l s='SMS when a customer places a new order.' mod='kwtsms'}</td>
+              <td>{l s='Customer and admin' mod='kwtsms'}</td>
             </tr>
             <tr>
-              <td><strong>Order Status Changed</strong></td>
-              <td>SMS notification when an order status is updated (shipped, delivered, etc.).</td>
-              <td>Customer</td>
+              <td><strong>{l s='Order Status Changed' mod='kwtsms'}</strong></td>
+              <td>{l s='SMS when the order status changes, for example shipped or delivered.' mod='kwtsms'}</td>
+              <td>{l s='Customer' mod='kwtsms'}</td>
             </tr>
             <tr>
-              <td><strong>New Customer</strong></td>
-              <td>SMS welcome message when a new customer registers.</td>
-              <td>Customer + Admin</td>
+              <td><strong>{l s='New Customer Registered' mod='kwtsms'}</strong></td>
+              <td>{l s='Welcome SMS when a new customer registers.' mod='kwtsms'}</td>
+              <td>{l s='Customer and admin' mod='kwtsms'}</td>
             </tr>
             <tr>
-              <td><strong>Payment Confirmed</strong></td>
-              <td>SMS notification when payment for an order is confirmed.</td>
-              <td>Customer + Admin</td>
+              <td><strong>{l s='Payment Confirmed' mod='kwtsms'}</strong></td>
+              <td>{l s='SMS when the payment of an order is confirmed.' mod='kwtsms'}</td>
+              <td>{l s='Customer and admin' mod='kwtsms'}</td>
             </tr>
             <tr>
-              <td><strong>Low Stock Alert</strong></td>
-              <td>SMS alert when product stock drops below a configurable threshold.</td>
-              <td>Admin</td>
+              <td><strong>{l s='Low Stock Alert' mod='kwtsms'}</strong></td>
+              <td>{l s='SMS when the stock of a product falls below the limit you set.' mod='kwtsms'}</td>
+              <td>{l s='Admin' mod='kwtsms'}</td>
             </tr>
           </tbody>
         </table>
@@ -107,15 +92,11 @@
         <i class="icon-tag"></i> {l s='About Sender IDs' mod='kwtsms'}
       </div>
       <div class="panel-body">
-        <p>
-          A Sender ID is the name or number that appears as the sender of your SMS messages.
-          In Kuwait and most countries, Sender IDs must be registered and approved before use.
-        </p>
+        <p>{l s='The Sender ID is the name your customers see as the sender of the SMS.' mod='kwtsms'}</p>
         <ul>
-          <li>Log in to your <a href="https://kwtsms.com" target="_blank" rel="noopener">kwtSMS dashboard</a> to register a Sender ID.</li>
-          <li>Approval typically takes 1-3 business days.</li>
-          <li>Once approved, the Sender ID will appear in the dropdown on the Gateway tab.</li>
-          <li>Using an unapproved Sender ID will result in delivery failures.</li>
+          <li>{l s='Register your Sender ID in your kwtSMS account.' mod='kwtsms'}</li>
+          <li>{l s='After approval it appears in the list on the Gateway tab.' mod='kwtsms'}</li>
+          <li>{l s='A Sender ID that is not approved cannot send.' mod='kwtsms'}</li>
         </ul>
       </div>
     </div>
@@ -126,20 +107,12 @@
         <i class="icon-flask"></i> {l s='Test Mode' mod='kwtsms'}
       </div>
       <div class="panel-body">
-        <p>
-          When <strong>Test Mode</strong> is enabled, the module sends SMS through the kwtSMS API
-          with the <code>test=1</code> parameter. This means:
-        </p>
+        <p>{l s='In Test Mode, the message goes to your kwtSMS queue and is not delivered to the phone.' mod='kwtsms'}</p>
         <ul>
-          <li>The API validates your request and returns a response as if the SMS was sent.</li>
-          <li>The SMS is <strong>not actually delivered</strong> to the recipient's phone.</li>
-          <li>Any credits charged are <strong>recoverable</strong> (they will be refunded).</li>
-          <li>Log entries will show a "Test" badge so you can distinguish test sends from real ones.</li>
+          <li>{l s='Test messages hold credits. Delete them from the queue in your kwtSMS account to get the credits back.' mod='kwtsms'}</li>
+          <li>{l s='The Logs tab marks test messages with the word Test.' mod='kwtsms'}</li>
+          <li>{l s='Turn off Test Mode when you are ready to send to your customers.' mod='kwtsms'}</li>
         </ul>
-        <p>
-          It is recommended to keep Test Mode <strong>enabled</strong> while configuring the module
-          and testing your integrations. Disable it when you are ready to go live.
-        </p>
       </div>
     </div>
 
@@ -157,7 +130,7 @@
         <img src="{$module_dir|escape:'html':'UTF-8'}views/img/kwtsms_logo.png"
              alt="kwtSMS" style="height: 48px; margin-bottom: 12px;" />
         <p><strong>kwtSMS - SMS Notifications &amp; Alerts</strong></p>
-        <p class="text-muted">Version 1.0.0</p>
+        <p class="text-muted">{l s='Version' mod='kwtsms'} <bdi>{$module_version|escape:'html':'UTF-8'}</bdi></p>
       </div>
     </div>
 

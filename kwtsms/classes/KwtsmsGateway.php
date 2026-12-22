@@ -86,15 +86,15 @@ class KwtsmsGateway
         $tempClient = new KwtSMS($username, $password, $senderId, $testMode, '', self::appName());
 
         try {
-            $balance = $tempClient->balance();
+            list($ok, $balance, $error) = $tempClient->verify();
         } catch (\Exception $e) {
             KwtsmsLogger::debug('gateway_connect', 'Exception: ' . $e->getMessage());
-            return array('success' => false, 'balance' => null, 'error' => 'Connection failed. Check your credentials.');
+            return array('success' => false, 'balance' => null, 'error' => 'No answer from kwtSMS. Try again in a few minutes.');
         }
 
-        if ($balance === null) {
-            KwtsmsLogger::debug('gateway_connect', 'Balance check failed: null returned');
-            return array('success' => false, 'balance' => null, 'error' => 'Connection failed. Check your credentials.');
+        if (!$ok) {
+            KwtsmsLogger::debug('gateway_connect', 'Balance check failed: ' . $error);
+            return array('success' => false, 'balance' => null, 'error' => $error);
         }
 
         Configuration::updateValue('KWTSMS_USERNAME', $username);

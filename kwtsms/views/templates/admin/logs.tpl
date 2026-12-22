@@ -43,9 +43,9 @@
             <label for="filter_event_type">{l s='Event Type' mod='kwtsms'}</label>
             <select id="filter_event_type" name="filter_event_type" class="form-control">
               <option value="">{l s='All' mod='kwtsms'}</option>
-              {foreach from=$event_types item=et}
+              {foreach from=$event_types key=et item=et_label}
                 <option value="{$et|escape:'html':'UTF-8'}"{if $filter_event_type == $et} selected="selected"{/if}>
-                  {$et|escape:'html':'UTF-8'}
+                  {$et_label|escape:'html':'UTF-8'}
                 </option>
               {/foreach}
             </select>
@@ -133,7 +133,7 @@
                 </td>
                 <td>{$log.recipient|escape:'html':'UTF-8'}</td>
                 <td>
-                  <span class="label label-default">{$log.event_type|escape:'html':'UTF-8'}</span>
+                  <span class="label label-default">{$log.event_label|escape:'html':'UTF-8'}</span>
                 </td>
                 <td>
                   {if $log.status == 'sent'}

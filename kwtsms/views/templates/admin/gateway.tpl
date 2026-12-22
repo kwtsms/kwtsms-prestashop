@@ -203,7 +203,7 @@
       {if $test_result.success}
         <div class="alert alert-success">
           <i class="icon-check"></i> {l s='Test SMS sent successfully!' mod='kwtsms'}
-          {if $test_result.msg_id} {l s='Message ID:' mod='kwtsms'} <strong>{$test_result.msg_id|escape:'html':'UTF-8'}</strong>{/if}
+          {if $test_result.msg_id}<br />{l s='Message ID:' mod='kwtsms'} <strong><bdi>{$test_result.msg_id|escape:'html':'UTF-8'}</bdi></strong>{/if}
         </div>
       {else}
         <div class="alert alert-danger">

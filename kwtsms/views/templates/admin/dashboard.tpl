@@ -196,7 +196,7 @@
   }
 </style>
 
-<div class="kwtsms-wrapper">
+<div class="kwtsms-wrapper"{if $kwtsms_rtl} dir="rtl"{/if}>
 
   {* Header bar *}
   <div class="kwtsms-header">
