@@ -63,6 +63,10 @@ class AdminKwtsmsController extends ModuleAdminController
             $currentTab = 'dashboard';
         }
 
+        foreach (KwtsmsInstaller::findOldLogFiles() as $file) {
+            $this->warnings[] = sprintf($this->module->l('Delete this file from your server, it holds phone numbers and can be opened from the web: %s'), $file);
+        }
+
         // Handle POST actions
         $this->processActions($currentTab);
 

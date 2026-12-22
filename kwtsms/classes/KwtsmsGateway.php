@@ -61,8 +61,8 @@ class KwtsmsGateway
         }
 
         // 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
-        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument.
-        $this->client = new KwtSMS($username, $password, $senderId, $testMode, 'kwtsms.log', self::appName());
+        // library log file, off: a relative path would write into the web root. Sends are logged in the database.
+        $this->client = new KwtSMS($username, $password, $senderId, $testMode, '', self::appName());
 
         return $this->client;
     }
@@ -82,8 +82,8 @@ class KwtsmsGateway
         $testMode = (bool) Configuration::get('KWTSMS_TEST_MODE');
 
         // 6th argument app_name puts kwtsms-prestashop/<version> in the User-Agent; 5th is the
-        // library default 'kwtsms.log', unchanged. Older library versions ignore the extra argument.
-        $tempClient = new KwtSMS($username, $password, $senderId, $testMode, 'kwtsms.log', self::appName());
+        // library log file, off: a relative path would write into the web root. Sends are logged in the database.
+        $tempClient = new KwtSMS($username, $password, $senderId, $testMode, '', self::appName());
 
         try {
             $balance = $tempClient->balance();
