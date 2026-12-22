@@ -22,6 +22,7 @@ $_MODULE['<{kwtsms}prestashop>kwtsms_834923792bfd26c2bd3063972dd24d1b'] = 'إر�
 $_MODULE['<{kwtsms}prestashop>kwtsms_c535d23efeb48556bcde6062de3eb9b3'] = 'هل أنت متأكد من رغبتك في إلغاء تثبيت kwtSMS؟ سيتم حذف جميع سجلات الرسائل والإعدادات.';
 
 // adminkwtsmscontroller
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_e54de44a07dfce70c62716947a0f2610'] = 'اسم المستخدم أو كلمة السر لبوابة الإرسال غير صحيحة. استخدم بيانات API من حسابك في kwtSMS، وليس رقم هاتفك.';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_07c57fb827c2282f770c8d10177aee78'] = 'رسالة تجريبية';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_356de801716625c3145306837eb8217f'] = 'احذف هذا الملف من خادمك، فهو يحتوي على أرقام هواتف ويمكن فتحه من الإنترنت: %s';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_2938c7f7e560ed972f8a4f68e80ff834'] = 'لوحة التحكم';
@@ -82,7 +83,7 @@ $_MODULE['<{kwtsms}prestashop>dashboard_9ba66a9f92056682b7d86a38b4bc18c0'] = 'غ
 $_MODULE['<{kwtsms}prestashop>dashboard_fdb6ac59b0b550a5a1a3c27de1341d8e'] = 'الدولة الافتراضية';
 $_MODULE['<{kwtsms}prestashop>dashboard_d0fe098a81e397187c3ce753395a2450'] = 'نشاط SMS';
 $_MODULE['<{kwtsms}prestashop>dashboard_7632bebb188a262b455380ef96dd6f8c'] = 'المرسل اليوم';
-$_MODULE['<{kwtsms}prestashop>dashboard_de70938849b75d3db63bba421c93e018'] = 'رسائل';
+$_MODULE['<{kwtsms}prestashop>dashboard_de70938849b75d3db63bba421c93e018'] = 'عدد الرسائل';
 $_MODULE['<{kwtsms}prestashop>dashboard_6a690a25acee525eff9479b08658f429'] = 'المرسل هذا الشهر';
 $_MODULE['<{kwtsms}prestashop>dashboard_05e0cfa11c5390ad7dfe87fb08c6a3fa'] = 'الفاشل هذا الشهر';
 

@@ -94,7 +94,9 @@ class KwtsmsGateway
 
         if (!$ok) {
             KwtsmsLogger::debug('gateway_connect', 'Balance check failed: ' . $error);
-            return array('success' => false, 'balance' => null, 'error' => $error);
+            // The library names its environment variables when kwtSMS refuses the login
+            $wrongLogin = strpos($error, 'KWTSMS_USERNAME') !== false;
+            return array('success' => false, 'balance' => null, 'error' => $error, 'wrong_login' => $wrongLogin);
         }
 
         Configuration::updateValue('KWTSMS_USERNAME', $username);

@@ -97,7 +97,7 @@
         <div class="col-md-6">
           <div class="form-group">
             <label for="kwtsms_country_code">{l s='Default Country Code' mod='kwtsms'}</label>
-            <select id="kwtsms_country_code" name="kwtsms_country_code" class="form-control">
+            <select dir="ltr" id="kwtsms_country_code" name="kwtsms_country_code" class="form-control">
               {if $coverage_codes|@count == 0}
                 <option value="{$current_country_code|escape:'html':'UTF-8'}">+{$current_country_code|escape:'html':'UTF-8'}</option>
               {else}

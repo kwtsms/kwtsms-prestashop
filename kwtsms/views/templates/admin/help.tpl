@@ -127,7 +127,7 @@
         <i class="icon-info-circle"></i> {l s='Module Info' mod='kwtsms'}
       </div>
       <div class="panel-body text-center">
-        <img src="{$module_dir|escape:'html':'UTF-8'}views/img/kwtsms_logo.png"
+        <img src="../modules/kwtsms/views/img/kwtsms_logo.png"
              alt="kwtSMS" style="height: 48px; margin-bottom: 12px;" />
         <p><strong>kwtSMS - SMS Notifications &amp; Alerts</strong></p>
         <p class="text-muted">{l s='Version' mod='kwtsms'} <bdi>{$module_version|escape:'html':'UTF-8'}</bdi></p>

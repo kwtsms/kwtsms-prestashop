@@ -241,6 +241,9 @@ class AdminKwtsmsController extends ModuleAdminController
                         'gateway_message_type' => 'success',
                     ));
                 } else {
+                    if (!empty($result['wrong_login'])) {
+                        $result['error'] = $this->module->l('Wrong API username or API password. Use the API login of your kwtSMS account, not your mobile number.', 'AdminKwtsmsController');
+                    }
                     $this->context->smarty->assign(array(
                         'gateway_message'      => sprintf($this->module->l('Connection failed: %s', 'AdminKwtsmsController'), $result['error']),
                         'gateway_message_type' => 'danger',

@@ -155,7 +155,7 @@
                 </td>
                 <td style="max-width: 250px;">
                   <span title="{$log.message|escape:'html':'UTF-8'}">
-                    {$log.message|truncate:50:'...'|escape:'html':'UTF-8'}
+                    <bdi>{$log.message|truncate:50:'...'|escape:'html':'UTF-8'}</bdi>
                   </span>
                 </td>
                 <td>
