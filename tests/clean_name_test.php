@@ -69,6 +69,8 @@ foreach (array('evil&#46;com', 'evil&amp;#46;com', 'evil&amp;amp;amp;amp;amp;amp
     name('hidden link', $n, 'evil com');
     check('hidden link in product', '{product_name}', array('{product_name}' => $n), 'evil com');
 }
+check('placeholder in product', '{product_name}', array('{product_name}' => 'evil.{x}com', '{x}' => ''), 'evil. x com');
+name('placeholder in name', 'evil.{x}com', 'evil x com');
 foreach (array('Water 1.5 L', 'H&M', 'Item #5') as $n) {
     check('product as typed', '{product_name}', array('{product_name}' => $n), $n);
 }
