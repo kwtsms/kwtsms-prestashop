@@ -293,6 +293,17 @@ class AdminKwtsmsController extends ModuleAdminController
                     array('recipient_type' => 'admin')
                 );
 
+                $errors = array(
+                    'No valid phone numbers' => $this->module->l('No valid phone numbers', 'AdminKwtsmsController'),
+                    'Empty message after cleaning' => $this->module->l('Empty message after cleaning', 'AdminKwtsmsController'),
+                    'Gateway not connected' => $this->module->l('Gateway not connected', 'AdminKwtsmsController'),
+                    'Gateway disabled' => $this->module->l('Gateway disabled', 'AdminKwtsmsController'),
+                    'Zero balance' => $this->module->l('Zero balance', 'AdminKwtsmsController'),
+                );
+                if (isset($result['error'], $errors[$result['error']])) {
+                    $result['error'] = $errors[$result['error']];
+                }
+
                 $this->context->smarty->assign(array(
                     'test_result'  => $result,
                     'test_phone'   => $phone,
@@ -304,8 +315,8 @@ class AdminKwtsmsController extends ModuleAdminController
                 $gateway = new KwtsmsGateway();
                 $balanceResult = $gateway->syncBalance();
 
-                if ($balanceResult && isset($balanceResult['result']) && $balanceResult['result'] === 'OK') {
-                    $balance = isset($balanceResult['available']) ? (float) $balanceResult['available'] : 0;
+                if ($balanceResult) {
+                    $balance = (float) $balanceResult['available'];
                     $this->context->smarty->assign(array(
                         'gateway_message'      => sprintf($this->module->l('Balance refreshed: %s credits.', 'AdminKwtsmsController'), number_format($balance, 2)),
                         'gateway_message_type' => 'success',

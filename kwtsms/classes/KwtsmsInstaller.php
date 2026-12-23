@@ -200,7 +200,7 @@ class KwtsmsInstaller
     }
 
     /**
-     * Install admin tab under Modules menu.
+     * Install the kwtSMS page in the Modules menu.
      *
      * @return bool
      */
@@ -216,18 +216,52 @@ class KwtsmsInstaller
         $tab->class_name = 'AdminKwtsms';
         $tab->module = $this->module->name;
 
-        $parentClass = 'AdminModulesSf';
-        $parentId = (int) Tab::getIdFromClassName($parentClass);
-        if (!$parentId) {
-            $parentId = (int) Tab::getIdFromClassName('AdminModules');
-        }
-        $tab->id_parent = $parentId;
+        $tab->id_parent = self::menuParentId();
 
         foreach (Language::getLanguages(true) as $lang) {
             $tab->name[$lang['id_lang']] = 'kwtSMS';
         }
 
         return $tab->save();
+    }
+
+    /**
+     * The left menu shows two levels, so the page sits directly under Modules.
+     *
+     * @return int
+     */
+    private static function menuParentId()
+    {
+        foreach (array('AdminParentModulesSf', 'AdminModulesSf', 'AdminModules') as $class) {
+            $id = (int) Tab::getIdFromClassName($class);
+            if ($id) {
+                return $id;
+            }
+        }
+
+        return 0;
+    }
+
+    /**
+     * Move the page of an older version into the Modules menu.
+     *
+     * @return bool
+     */
+    public static function moveTab()
+    {
+        $tabId = (int) Tab::getIdFromClassName('AdminKwtsms');
+        $parentId = self::menuParentId();
+        if (!$tabId || !$parentId) {
+            return true;
+        }
+
+        $tab = new Tab($tabId);
+        if ((int) $tab->id_parent === $parentId) {
+            return true;
+        }
+        $tab->id_parent = $parentId;
+
+        return $tab->update();
     }
 
     /**

@@ -16,6 +16,10 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 - The Arabic back office is complete: tabs, messages, event names, and the Help page. Right-to-left layout on all tabs.
 - The connection message shows the reason that kwtSMS gives.
+- The kwtSMS page is in the left menu, under Modules.
+- The order status SMS shows the full status name. A new order sends one SMS to the customer, not two, when both order messages are on.
+- Refresh Balance shows the new balance.
+- A test in Test Mode says that the message is in the queue and is not delivered.
 - Names in SMS are sent without links and are cut to 30 characters.
 
 ### Fixed

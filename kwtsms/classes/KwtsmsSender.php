@@ -188,6 +188,8 @@ class KwtsmsSender
             }
 
             $apiResult = $gateway->send($phoneString, $cleanedMessage);
+            // the account's own test mode queues the message too
+            $testMode = $testMode || !empty($apiResult['test']) ? 1 : 0;
 
             // 7. Handle response - log per recipient
             foreach ($validPhones as $singlePhone) {
@@ -244,6 +246,7 @@ class KwtsmsSender
         }
 
         $result['numbers_skipped'] = $skipped;
+        $result['test'] = (bool) $testMode;
 
         return $result;
     }
@@ -285,6 +288,8 @@ class KwtsmsSender
 
             $phoneString = implode(',', $chunk);
             $apiResult = $gateway->send($phoneString, $message);
+            // the account's own test mode queues the message too
+            $testMode = $testMode || !empty($apiResult['test']) ? 1 : 0;
 
             foreach ($chunk as $singlePhone) {
                 if (isset($apiResult['result']) && $apiResult['result'] === 'OK') {

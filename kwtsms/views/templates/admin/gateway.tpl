@@ -131,7 +131,7 @@
                      {if $test_mode} checked="checked"{/if} />
               {l s='Test Mode' mod='kwtsms'}
             </label>
-            <p class="help-block">{l s='Sends via the API with test=1. Credits are recoverable.' mod='kwtsms'}</p>
+            <p class="help-block">{l s='Messages go to the queue in your kwtSMS account and are not delivered. Delete them there to get the credits back.' mod='kwtsms'}</p>
           </div>
         </div>
         <div class="col-md-4">
@@ -202,7 +202,7 @@
     {if isset($test_result)}
       {if $test_result.success}
         <div class="alert alert-success">
-          <i class="icon-check"></i> {l s='Test SMS sent successfully!' mod='kwtsms'}
+          <i class="icon-check"></i> {if !empty($test_result.test)}{l s='Test Mode: the message is in the queue of your kwtSMS account and is not delivered to the phone.' mod='kwtsms'}{else}{l s='Test SMS sent successfully!' mod='kwtsms'}{/if}
           {if $test_result.msg_id}<br />{l s='Message ID:' mod='kwtsms'} <strong><bdi>{$test_result.msg_id|escape:'html':'UTF-8'}</bdi></strong>{/if}
         </div>
       {else}

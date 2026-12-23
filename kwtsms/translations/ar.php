@@ -61,6 +61,11 @@ $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_9bafc2ec1cb5317f047962fa04f4
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_d0f2babdc19002ebf7b548e569294bce'] = 'فشل حفظ القالب.';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_792693513a5f7cc85d95a51720b7fbdd'] = 'تم مسح جميع السجلات.';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_1772fbb5207afbb9dbdc5ebbac4a1207'] = 'فشل مسح السجلات.';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_d4ae0c5e936c61aa636e64d0aabfe870'] = 'لا يوجد رقم هاتف صحيح';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_443cb018c0a705abb4a1ecff420d5163'] = 'الرسالة فارغة بعد حذف الرموز غير المدعومة';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_0ad65cbc4d03853ca7480de444d3908f'] = 'البوابة غير متصلة';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_a114e24825a0925da8c8e5cff3d0ba1b'] = 'إرسال SMS متوقف';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_650407935fe76deebe7bf445551d0ec6'] = 'لا يوجد رصيد';
 
 // dashboard.tpl
 $_MODULE['<{kwtsms}prestashop>dashboard_f107eef8f8af9e1478a8cf1e56dae6ef'] = 'بوابة SMS لـ PrestaShop';
@@ -106,7 +111,8 @@ $_MODULE['<{kwtsms}prestashop>gateway_18d35ff8d3743a45042b88c0fa2b5743'] = 'أر
 $_MODULE['<{kwtsms}prestashop>gateway_5d3f9b0a59007e5344bf25d7fbbcfa30'] = 'تفعيل إرسال SMS';
 $_MODULE['<{kwtsms}prestashop>gateway_3a6d63d9403e9fac097d5906eb739d56'] = 'المفتاح الرئيسي. عند الإيقاف، لن يتم إرسال أي SMS.';
 $_MODULE['<{kwtsms}prestashop>gateway_03a36f89aad8dd8286bc5fe6692cbbeb'] = 'الإرسال التجريبي';
-$_MODULE['<{kwtsms}prestashop>gateway_df986175dc8c576d4f2b3b649af2e333'] = 'يرسل عبر API مع test=1. الرصيد قابل للاسترداد.';
+$_MODULE['<{kwtsms}prestashop>gateway_840abea15c4efbbe48447e9a39fbdcf3'] = 'تدخل الرسائل طابور الإرسال في حسابك في kwtSMS ولا تصل. احذفها من هناك لاسترجاع النقاط.';
+$_MODULE['<{kwtsms}prestashop>gateway_10ccede88d48bc16416b02f2a8f3832d'] = 'الإرسال التجريبي: الرسالة في طابور الإرسال في حسابك في kwtSMS ولا تصل إلى الهاتف.';
 $_MODULE['<{kwtsms}prestashop>gateway_a82c4ea6352017b8cbe19837e6f2a4af'] = 'وضع تتبع الأخطاء';
 $_MODULE['<{kwtsms}prestashop>gateway_c22c01e4cc14886b34574abb0ff56d25'] = 'يسجل خطوات المعالجة التفصيلية في تبويب السجلات.';
 $_MODULE['<{kwtsms}prestashop>gateway_08580e93520802cb11555ba3d1a7b842'] = 'حفظ الإعدادات';

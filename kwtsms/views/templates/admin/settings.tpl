@@ -27,7 +27,7 @@
       <div class="form-group">
         <label for="kwtsms_admin_phones">{l s='Admin Phone Numbers' mod='kwtsms'}</label>
         {* placeholder 965XXXXXXXX replaces sample mobile numbers that belong to real people *}
-        <input type="text" id="kwtsms_admin_phones" name="kwtsms_admin_phones"
+        <input type="text" dir="ltr" id="kwtsms_admin_phones" name="kwtsms_admin_phones"
                class="form-control" style="max-width: 500px;"
                value="{$admin_phones|escape:'html':'UTF-8'}"
                placeholder="e.g. 965XXXXXXXX, 965XXXXXXXX" />
