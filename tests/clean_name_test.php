@@ -35,6 +35,8 @@ function pSQL($value)
     return $value;
 }
 
+define('KWTSMS_VENDOR', getenv('KWTSMS_VENDOR') ?: dirname(__DIR__) . '/kwtsms/vendor');
+require KWTSMS_VENDOR . '/autoload.php';
 require (isset($argv[1]) ? $argv[1] : dirname(__DIR__)) . '/kwtsms/classes/KwtsmsTemplateManager.php';
 
 $fail = 0;
@@ -63,6 +65,13 @@ foreach (array('محمد العلي', "O'Brien", 'Al-Sabah', 'Abdul Rahman Al Mu
     name('normal ' . $n, $n, $n);
 }
 name('dr', 'Dr. Ali', 'Dr Ali');
+foreach (array('evil&#46;com', 'evil&amp;#46;com', 'evil&amp;amp;amp;amp;amp;amp;#8203;.com', 'evil&period;com', "evil\xE2\x80\x8B.com", "evil\xE3\x80\x82com") as $n) {
+    name('hidden link', $n, 'evil com');
+    check('hidden link in product', '{product_name}', array('{product_name}' => $n), 'evil com');
+}
+foreach (array('Water 1.5 L', 'H&M', 'Item #5') as $n) {
+    check('product as typed', '{product_name}', array('{product_name}' => $n), $n);
+}
 check('order ref, shop, own link', '{order_ref} {shop_name} https://a.b/pay', array('{order_ref}' => 'AB.12'), 'AB.12 My.Shop https://a.b/pay');
 check('product', '{product_name}', array('{product_name}' => 'Water 1.5 L evil.com'), 'Water 1.5 L evil com');
 
