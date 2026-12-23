@@ -107,7 +107,7 @@ $_MODULE['<{kwtsms}prestashop>gateway_5d3f9b0a59007e5344bf25d7fbbcfa30'] = 'تف
 $_MODULE['<{kwtsms}prestashop>gateway_3a6d63d9403e9fac097d5906eb739d56'] = 'المفتاح الرئيسي. عند الإيقاف، لن يتم إرسال أي SMS.';
 $_MODULE['<{kwtsms}prestashop>gateway_03a36f89aad8dd8286bc5fe6692cbbeb'] = 'الإرسال التجريبي';
 $_MODULE['<{kwtsms}prestashop>gateway_df986175dc8c576d4f2b3b649af2e333'] = 'يرسل عبر API مع test=1. الرصيد قابل للاسترداد.';
-$_MODULE['<{kwtsms}prestashop>gateway_a82c4ea6352017b8cbe19837e6f2a4af'] = 'وضع التصحيح';
+$_MODULE['<{kwtsms}prestashop>gateway_a82c4ea6352017b8cbe19837e6f2a4af'] = 'وضع تتبع الأخطاء';
 $_MODULE['<{kwtsms}prestashop>gateway_c22c01e4cc14886b34574abb0ff56d25'] = 'يسجل خطوات المعالجة التفصيلية في تبويب السجلات.';
 $_MODULE['<{kwtsms}prestashop>gateway_08580e93520802cb11555ba3d1a7b842'] = 'حفظ الإعدادات';
 $_MODULE['<{kwtsms}prestashop>gateway_c889af2c00ae09f810892748bc6b9864'] = 'تحديث الرصيد';
@@ -123,7 +123,7 @@ $_MODULE['<{kwtsms}prestashop>gateway_1e4dbc7eaa78468a3bc1448a3d68d906'] = 'رق
 $_MODULE['<{kwtsms}prestashop>gateway_4c2a8fe7eaf24721cc7a9f0175115bd4'] = 'الرسالة';
 
 // settings.tpl
-$_MODULE['<{kwtsms}prestashop>settings_999a3af5c7b5452fe4aa4698dac5cf50'] = 'هواتف إشعارات المشرف';
+$_MODULE['<{kwtsms}prestashop>settings_999a3af5c7b5452fe4aa4698dac5cf50'] = 'هواتف تنبيهات المشرفين';
 $_MODULE['<{kwtsms}prestashop>settings_515fe749a516987b61ea327cdbe60be8'] = 'أرقام هواتف المشرفين';
 $_MODULE['<{kwtsms}prestashop>settings_a883ea59e097f5836bec9806fda27e40'] = 'أرقام هواتف مفصولة بفواصل لتلقي تنبيهات المشرف (طلبات جديدة، عملاء جدد، انخفاض المخزون، إلخ). يجب تضمين رمز الدولة.';
 $_MODULE['<{kwtsms}prestashop>settings_22f8addd04e60d5f3475a1a4f71c7ee9'] = 'تكاملات SMS';
@@ -215,7 +215,7 @@ $_MODULE['<{kwtsms}prestashop>help_b4bc552a032247c132b69f5d1b91d682'] = 'طلب 
 $_MODULE['<{kwtsms}prestashop>help_1474fbaa377ed3885016f980752b302d'] = 'رسالة SMS عندما يقدّم العميل طلباً جديداً.';
 $_MODULE['<{kwtsms}prestashop>help_161768dc38719218561c49370f50a32b'] = 'العميل والمشرف';
 $_MODULE['<{kwtsms}prestashop>help_4b8e8c6910d2dd70bdbd3f7b65e6f55a'] = 'تغيير حالة الطلب';
-$_MODULE['<{kwtsms}prestashop>help_f9e387c966fc6b7c70c99415ed3b9c92'] = 'رسالة SMS عند تغيّر حالة الطلب، مثل الشحن أو التوصيل.';
+$_MODULE['<{kwtsms}prestashop>help_f9e387c966fc6b7c70c99415ed3b9c92'] = 'رسالة SMS عند تغيّر حالة الطلب، مثل شحن الطلب أو توصيله.';
 $_MODULE['<{kwtsms}prestashop>help_ce26601dac0dea138b7295f02b7620a7'] = 'العميل';
 $_MODULE['<{kwtsms}prestashop>help_a749d50f03efe4e5811e628e691ef5c5'] = 'تسجيل عميل جديد';
 $_MODULE['<{kwtsms}prestashop>help_10f8aa6617e3750f0c1796fbf9b6cef6'] = 'رسالة SMS ترحيبية عند تسجيل عميل جديد.';
