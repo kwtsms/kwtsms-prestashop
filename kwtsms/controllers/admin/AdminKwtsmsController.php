@@ -34,12 +34,12 @@ class AdminKwtsmsController extends ModuleAdminController
         parent::__construct();
 
         $this->tabs = array(
-            'dashboard' => $this->module->l('Dashboard'),
-            'gateway'   => $this->module->l('Gateway'),
-            'settings'  => $this->module->l('Settings'),
-            'templates' => $this->module->l('Templates'),
-            'logs'      => $this->module->l('Logs'),
-            'help'      => $this->module->l('Help'),
+            'dashboard' => $this->module->l('Dashboard', 'AdminKwtsmsController'),
+            'gateway'   => $this->module->l('Gateway', 'AdminKwtsmsController'),
+            'settings'  => $this->module->l('Settings', 'AdminKwtsmsController'),
+            'templates' => $this->module->l('Templates', 'AdminKwtsmsController'),
+            'logs'      => $this->module->l('Logs', 'AdminKwtsmsController'),
+            'help'      => $this->module->l('Help', 'AdminKwtsmsController'),
         );
     }
 
@@ -64,7 +64,7 @@ class AdminKwtsmsController extends ModuleAdminController
         }
 
         foreach (KwtsmsInstaller::findOldLogFiles() as $file) {
-            $this->warnings[] = sprintf($this->module->l('Delete this file from your server, it holds phone numbers and can be opened from the web: %s'), $file);
+            $this->warnings[] = sprintf($this->module->l('Delete this file from your server, it holds phone numbers and can be opened from the web: %s', 'AdminKwtsmsController'), $file);
         }
 
         // Handle POST actions
@@ -75,6 +75,8 @@ class AdminKwtsmsController extends ModuleAdminController
             'kwtsms_tabs' => $this->tabs,
             'current_tab' => $currentTab,
             'tab_content' => '',
+            'module_version' => $this->module->version,
+            'kwtsms_rtl'  => (bool) $this->context->language->is_rtl,
             'admin_link'  => $this->context->link->getAdminLink('AdminKwtsms'),
             'module_dir'  => _PS_MODULE_DIR_ . 'kwtsms/',
         ));
@@ -224,23 +226,26 @@ class AdminKwtsmsController extends ModuleAdminController
 
                 if (empty($username) || empty($password)) {
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => $this->module->l('Please enter both username and password.'),
+                        'gateway_message'      => $this->module->l('Please enter both username and password.', 'AdminKwtsmsController'),
                         'gateway_message_type' => 'danger',
                     ));
                     return;
                 }
 
                 $gateway = new KwtsmsGateway();
-                $result = $gateway->connect(pSQL($username), pSQL($password));
+                $result = $gateway->connect($username, $password);
 
                 if ($result['success']) {
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => sprintf($this->module->l('Connected successfully! Balance: %s credits.'), number_format($result['balance'], 2)),
+                        'gateway_message'      => sprintf($this->module->l('Connected successfully! Balance: %s credits.', 'AdminKwtsmsController'), number_format($result['balance'], 2)),
                         'gateway_message_type' => 'success',
                     ));
                 } else {
+                    if (!empty($result['wrong_login'])) {
+                        $result['error'] = $this->module->l('Wrong API username or API password. Use the API login of your kwtSMS account, not your mobile number.', 'AdminKwtsmsController');
+                    }
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => sprintf($this->module->l('Connection failed: %s'), $result['error']),
+                        'gateway_message'      => sprintf($this->module->l('Connection failed: %s', 'AdminKwtsmsController'), $result['error']),
                         'gateway_message_type' => 'danger',
                     ));
                 }
@@ -260,7 +265,7 @@ class AdminKwtsmsController extends ModuleAdminController
                 Configuration::updateValue('KWTSMS_DEBUG_MODE', $debugMode);
 
                 $this->context->smarty->assign(array(
-                    'gateway_message'      => $this->module->l('Gateway configuration saved.'),
+                    'gateway_message'      => $this->module->l('Gateway configuration saved.', 'AdminKwtsmsController'),
                     'gateway_message_type' => 'success',
                 ));
                 break;
@@ -271,7 +276,7 @@ class AdminKwtsmsController extends ModuleAdminController
 
                 if (empty($phone)) {
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => $this->module->l('Please enter a phone number.'),
+                        'gateway_message'      => $this->module->l('Please enter a phone number.', 'AdminKwtsmsController'),
                         'gateway_message_type' => 'danger',
                     ));
                     return;
@@ -282,11 +287,22 @@ class AdminKwtsmsController extends ModuleAdminController
                 }
 
                 $result = KwtsmsSender::send(
-                    pSQL($phone),
-                    pSQL($message),
+                    $phone,
+                    $message,
                     'gateway_test',
                     array('recipient_type' => 'admin')
                 );
+
+                $errors = array(
+                    'No valid phone numbers' => $this->module->l('No valid phone numbers', 'AdminKwtsmsController'),
+                    'Empty message after cleaning' => $this->module->l('Empty message after cleaning', 'AdminKwtsmsController'),
+                    'Gateway not connected' => $this->module->l('Gateway not connected', 'AdminKwtsmsController'),
+                    'Gateway disabled' => $this->module->l('Gateway disabled', 'AdminKwtsmsController'),
+                    'Zero balance' => $this->module->l('Zero balance', 'AdminKwtsmsController'),
+                );
+                if (isset($result['error'], $errors[$result['error']])) {
+                    $result['error'] = $errors[$result['error']];
+                }
 
                 $this->context->smarty->assign(array(
                     'test_result'  => $result,
@@ -299,15 +315,15 @@ class AdminKwtsmsController extends ModuleAdminController
                 $gateway = new KwtsmsGateway();
                 $balanceResult = $gateway->syncBalance();
 
-                if ($balanceResult && isset($balanceResult['result']) && $balanceResult['result'] === 'OK') {
-                    $balance = isset($balanceResult['available']) ? (float) $balanceResult['available'] : 0;
+                if ($balanceResult) {
+                    $balance = (float) $balanceResult['available'];
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => sprintf($this->module->l('Balance refreshed: %s credits.'), number_format($balance, 2)),
+                        'gateway_message'      => sprintf($this->module->l('Balance refreshed: %s credits.', 'AdminKwtsmsController'), number_format($balance, 2)),
                         'gateway_message_type' => 'success',
                     ));
                 } else {
                     $this->context->smarty->assign(array(
-                        'gateway_message'      => $this->module->l('Failed to refresh balance. Check your connection.'),
+                        'gateway_message'      => $this->module->l('Failed to refresh balance. Check your connection.', 'AdminKwtsmsController'),
                         'gateway_message_type' => 'danger',
                     ));
                 }
@@ -328,24 +344,24 @@ class AdminKwtsmsController extends ModuleAdminController
     {
         return array(
             'order_placed' => array(
-                'label' => $this->module->l('Order Placed'),
-                'description' => $this->module->l('Send SMS when a new order is placed.'),
+                'label' => $this->module->l('Order Placed', 'AdminKwtsmsController'),
+                'description' => $this->module->l('Send SMS when a new order is placed.', 'AdminKwtsmsController'),
             ),
             'order_status_changed' => array(
-                'label' => $this->module->l('Order Status Changed'),
-                'description' => $this->module->l('Send SMS when an order status is updated.'),
+                'label' => $this->module->l('Order Status Changed', 'AdminKwtsmsController'),
+                'description' => $this->module->l('Send SMS when an order status is updated.', 'AdminKwtsmsController'),
             ),
             'new_customer' => array(
-                'label' => $this->module->l('New Customer Registered'),
-                'description' => $this->module->l('Send SMS when a new customer signs up.'),
+                'label' => $this->module->l('New Customer Registered', 'AdminKwtsmsController'),
+                'description' => $this->module->l('Send SMS when a new customer signs up.', 'AdminKwtsmsController'),
             ),
             'payment_confirmed' => array(
-                'label' => $this->module->l('Payment Confirmed'),
-                'description' => $this->module->l('Send SMS when payment for an order is confirmed.'),
+                'label' => $this->module->l('Payment Confirmed', 'AdminKwtsmsController'),
+                'description' => $this->module->l('Send SMS when payment for an order is confirmed.', 'AdminKwtsmsController'),
             ),
             'low_stock' => array(
-                'label' => $this->module->l('Low Stock Alert'),
-                'description' => $this->module->l('Send SMS to admin when stock drops below threshold.'),
+                'label' => $this->module->l('Low Stock Alert', 'AdminKwtsmsController'),
+                'description' => $this->module->l('Send SMS to admin when stock drops below threshold.', 'AdminKwtsmsController'),
             ),
         );
     }
@@ -432,7 +448,7 @@ class AdminKwtsmsController extends ModuleAdminController
         }
 
         $this->context->smarty->assign(array(
-            'settings_message'      => $this->module->l('Settings saved successfully.'),
+            'settings_message'      => $this->module->l('Settings saved successfully.', 'AdminKwtsmsController'),
             'settings_message_type' => 'success',
         ));
     }
@@ -451,17 +467,37 @@ class AdminKwtsmsController extends ModuleAdminController
     private function getTemplateLabel($key)
     {
         $labels = array(
-            'order_placed_customer'          => $this->module->l('Order Placed (Customer)'),
-            'order_placed_admin'             => $this->module->l('Order Placed (Admin)'),
-            'order_status_changed_customer'  => $this->module->l('Order Status Changed (Customer)'),
-            'new_customer_customer'          => $this->module->l('New Customer Welcome (Customer)'),
-            'new_customer_admin'             => $this->module->l('New Customer Alert (Admin)'),
-            'payment_confirmed_customer'     => $this->module->l('Payment Confirmed (Customer)'),
-            'payment_confirmed_admin'        => $this->module->l('Payment Confirmed (Admin)'),
-            'low_stock_admin'                => $this->module->l('Low Stock Alert (Admin)'),
+            'order_placed_customer'          => $this->module->l('Order Placed (Customer)', 'AdminKwtsmsController'),
+            'order_placed_admin'             => $this->module->l('Order Placed (Admin)', 'AdminKwtsmsController'),
+            'order_status_changed_customer'  => $this->module->l('Order Status Changed (Customer)', 'AdminKwtsmsController'),
+            'new_customer_customer'          => $this->module->l('New Customer Welcome (Customer)', 'AdminKwtsmsController'),
+            'new_customer_admin'             => $this->module->l('New Customer Alert (Admin)', 'AdminKwtsmsController'),
+            'payment_confirmed_customer'     => $this->module->l('Payment Confirmed (Customer)', 'AdminKwtsmsController'),
+            'payment_confirmed_admin'        => $this->module->l('Payment Confirmed (Admin)', 'AdminKwtsmsController'),
+            'low_stock_admin'                => $this->module->l('Low Stock Alert (Admin)', 'AdminKwtsmsController'),
         );
 
         return isset($labels[$key]) ? $labels[$key] : $key;
+    }
+
+    /**
+     * Readable name of an event in the logs.
+     *
+     * @param string $key
+     *
+     * @return string
+     */
+    private function getEventLabel($key)
+    {
+        if ($key === 'gateway_test') {
+            return $this->module->l('Test SMS', 'AdminKwtsmsController');
+        }
+        $meta = $this->getIntegrationMeta();
+        if (isset($meta[$key])) {
+            return $meta[$key]['label'];
+        }
+
+        return $this->getTemplateLabel($key);
     }
 
     private function renderTemplates()
@@ -524,12 +560,12 @@ class AdminKwtsmsController extends ModuleAdminController
 
         if ($result) {
             $this->context->smarty->assign(array(
-                'templates_message'      => $this->module->l('Template saved successfully.'),
+                'templates_message'      => $this->module->l('Template saved successfully.', 'AdminKwtsmsController'),
                 'templates_message_type' => 'success',
             ));
         } else {
             $this->context->smarty->assign(array(
-                'templates_message'      => $this->module->l('Failed to save template.'),
+                'templates_message'      => $this->module->l('Failed to save template.', 'AdminKwtsmsController'),
                 'templates_message_type' => 'danger',
             ));
         }
@@ -583,9 +619,14 @@ class AdminKwtsmsController extends ModuleAdminController
         $eventTypes = array();
         if ($eventTypeRows) {
             foreach ($eventTypeRows as $row) {
-                $eventTypes[] = $row['event_type'];
+                $eventTypes[$row['event_type']] = $this->getEventLabel($row['event_type']);
             }
         }
+
+        foreach ($logsData['rows'] as &$row) {
+            $row['event_label'] = $this->getEventLabel($row['event_type']);
+        }
+        unset($row);
 
         // Build page URL preserving filters
         $adminLink = $this->context->link->getAdminLink('AdminKwtsms');
@@ -636,12 +677,12 @@ class AdminKwtsmsController extends ModuleAdminController
 
             if ($result) {
                 $this->context->smarty->assign(array(
-                    'logs_message'      => $this->module->l('All logs have been cleared.'),
+                    'logs_message'      => $this->module->l('All logs have been cleared.', 'AdminKwtsmsController'),
                     'logs_message_type' => 'success',
                 ));
             } else {
                 $this->context->smarty->assign(array(
-                    'logs_message'      => $this->module->l('Failed to clear logs.'),
+                    'logs_message'      => $this->module->l('Failed to clear logs.', 'AdminKwtsmsController'),
                     'logs_message_type' => 'danger',
                 ));
             }

@@ -81,7 +81,7 @@ class KwtsmsSender
             $phones = array($phones);
         }
 
-        $defaultCountry = Configuration::get('KWTSMS_DEFAULT_COUNTRY_CODE');
+        $defaultCountry = Configuration::get('KWTSMS_DEFAULT_COUNTRY_CODE') ?: '965';
         $coverage = self::getCoverageList();
 
         $validPhones = array();
@@ -96,9 +96,16 @@ class KwtsmsSender
                 continue;
             }
 
-            // Prepend default country code if no recognized prefix
-            if ($defaultCountry && !self::hasCountryPrefix($normalized, $coverage)) {
-                $normalized = $defaultCountry . ltrim($normalized, '0');
+            // A number written with + or 00 already has its country code.
+            // Local numbers can start like a country code, so decide by length.
+            if (preg_match('/^[^0-9]*(\+|00)/', self::latinDigits($phone))) {
+                KwtsmsLogger::debug('normalize', 'International number: ' . $normalized);
+            } elseif (strlen($normalized) <= 9) {
+                $normalized = $defaultCountry . $normalized;
+                KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
+            } elseif (!self::hasCountryPrefix($normalized, $coverage) && strpos($normalized, (string) $defaultCountry) !== 0) {
+                // Some countries have local numbers of 10 digits or more.
+                $normalized = $defaultCountry . $normalized;
                 KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
             }
 
@@ -181,6 +188,8 @@ class KwtsmsSender
             }
 
             $apiResult = $gateway->send($phoneString, $cleanedMessage);
+            // the account's own test mode queues the message too
+            $testMode = $testMode || !empty($apiResult['test']) ? 1 : 0;
 
             // 7. Handle response - log per recipient
             foreach ($validPhones as $singlePhone) {
@@ -237,6 +246,7 @@ class KwtsmsSender
         }
 
         $result['numbers_skipped'] = $skipped;
+        $result['test'] = (bool) $testMode;
 
         return $result;
     }
@@ -278,6 +288,8 @@ class KwtsmsSender
 
             $phoneString = implode(',', $chunk);
             $apiResult = $gateway->send($phoneString, $message);
+            // the account's own test mode queues the message too
+            $testMode = $testMode || !empty($apiResult['test']) ? 1 : 0;
 
             foreach ($chunk as $singlePhone) {
                 if (isset($apiResult['result']) && $apiResult['result'] === 'OK') {
@@ -348,6 +360,29 @@ class KwtsmsSender
         }
 
         return null;
+    }
+
+    /**
+     * Convert Arabic and Persian digits to Latin digits.
+     *
+     * @param string $text
+     *
+     * @return string
+     */
+    private static function latinDigits($text)
+    {
+        return strtr((string) $text, array(
+            '٠' => '0', '۰' => '0',
+            '١' => '1', '۱' => '1',
+            '٢' => '2', '۲' => '2',
+            '٣' => '3', '۳' => '3',
+            '٤' => '4', '۴' => '4',
+            '٥' => '5', '۵' => '5',
+            '٦' => '6', '۶' => '6',
+            '٧' => '7', '۷' => '7',
+            '٨' => '8', '۸' => '8',
+            '٩' => '9', '۹' => '9',
+        ));
     }
 
     /**

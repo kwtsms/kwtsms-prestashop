@@ -194,9 +194,23 @@
   .kwtsms-refresh-area {
     margin-top: 10px;
   }
+  /* Right-to-left: columns and tabs start at the right */
+  .kwtsms-wrapper[dir="rtl"] [class*="col-"],
+  .kwtsms-wrapper[dir="rtl"] .nav-tabs > li {
+    float: right;
+  }
+  @media (max-width: 991px) {
+    .kwtsms-wrapper[dir="rtl"] [class*="col-md-"]:not([class*="col-sm-"]):not([class*="col-xs-"]) {
+      float: none;
+    }
+  }
+  .kwtsms-wrapper code {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
 </style>
 
-<div class="kwtsms-wrapper">
+<div class="kwtsms-wrapper"{if $kwtsms_rtl} dir="rtl"{/if}>
 
   {* Header bar *}
   <div class="kwtsms-header">
@@ -306,7 +320,7 @@
           <div class="panel-heading">{l s='Default Country' mod='kwtsms'}</div>
           <div class="panel-body">
             {if $default_country}
-              <span class="status-value"><span class="label-kwtsms-info">+{$default_country}</span></span>
+              <span class="status-value"><span class="label-kwtsms-info"><bdi dir="ltr">+{$default_country}</bdi></span></span>
             {else}
               <span class="status-value"><span class="label-kwtsms-err">{l s='Not set' mod='kwtsms'}</span></span>
             {/if}
