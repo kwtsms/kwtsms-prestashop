@@ -239,3 +239,5 @@ $_MODULE['<{kwtsms}prestashop>help_d9ab72473d01f9d917baf88d54954502'] = 'الر�
 $_MODULE['<{kwtsms}prestashop>help_4a11dff3d7358f01d19fc3c02410c70b'] = 'يميّز تبويب السجلات الرسائل التجريبية بكلمة تجريبية.';
 $_MODULE['<{kwtsms}prestashop>help_b3908e2c6958bfccff86f30f11ac3e1b'] = 'أوقف الإرسال التجريبي عندما تصبح جاهزاً للإرسال إلى عملائك.';
 $_MODULE['<{kwtsms}prestashop>help_34b6cd75171affba6957e308dcbd92be'] = 'الإصدار';
+$_MODULE['<{kwtsms}prestashop>gateway_98b30655fe2bcf23512b77a96af27c8a'] = 'مثال: 965XXXXXXXX';
+$_MODULE['<{kwtsms}prestashop>settings_0e6e3f4304b37c7d892eee6e256ea919'] = 'مثال: 965XXXXXXXX, 965XXXXXXXX';

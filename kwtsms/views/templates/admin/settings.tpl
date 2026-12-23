@@ -30,7 +30,7 @@
         <input type="text" dir="ltr" id="kwtsms_admin_phones" name="kwtsms_admin_phones"
                class="form-control" style="max-width: 500px;"
                value="{$admin_phones|escape:'html':'UTF-8'}"
-               placeholder="e.g. 965XXXXXXXX, 965XXXXXXXX" />
+               placeholder="{l s='e.g. 965XXXXXXXX, 965XXXXXXXX' mod='kwtsms'}" />
         <p class="help-block">
           {l s='Comma-separated phone numbers that receive admin alerts (new orders, new customers, low stock, etc.). Include the country code.' mod='kwtsms'}
         </p>

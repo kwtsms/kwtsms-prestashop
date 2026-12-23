@@ -12,6 +12,8 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Changed
 
 - The Arabic back office is complete: tabs, messages, event names, and the Help page. Right-to-left layout on all tabs.

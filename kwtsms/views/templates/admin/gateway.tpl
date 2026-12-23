@@ -223,7 +223,7 @@
             {* placeholder 965XXXXXXXX replaces sample mobile numbers that belong to real people *}
             <input type="text" id="test_phone" name="test_phone"
                    class="form-control"
-                   placeholder="e.g. 965XXXXXXXX"
+                   placeholder="{l s='e.g. 965XXXXXXXX' mod='kwtsms'}"
                    value="{if isset($test_phone)}{$test_phone|escape:'html':'UTF-8'}{/if}" />
           </div>
         </div>
