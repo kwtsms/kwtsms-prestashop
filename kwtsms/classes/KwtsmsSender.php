@@ -96,8 +96,11 @@ class KwtsmsSender
                 continue;
             }
 
+            // A number written with + or 00 already has its country code.
             // Local numbers can start like a country code, so decide by length.
-            if (strlen($normalized) <= 9) {
+            if (preg_match('/^[^0-9]*(\+|00)/', self::latinDigits($phone))) {
+                KwtsmsLogger::debug('normalize', 'International number: ' . $normalized);
+            } elseif (strlen($normalized) <= 9) {
                 $normalized = $defaultCountry . $normalized;
                 KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
             } elseif (!self::hasCountryPrefix($normalized, $coverage) && strpos($normalized, (string) $defaultCountry) !== 0) {
@@ -352,6 +355,29 @@ class KwtsmsSender
         }
 
         return null;
+    }
+
+    /**
+     * Convert Arabic and Persian digits to Latin digits.
+     *
+     * @param string $text
+     *
+     * @return string
+     */
+    private static function latinDigits($text)
+    {
+        return strtr((string) $text, array(
+            '٠' => '0', '۰' => '0',
+            '١' => '1', '۱' => '1',
+            '٢' => '2', '۲' => '2',
+            '٣' => '3', '۳' => '3',
+            '٤' => '4', '۴' => '4',
+            '٥' => '5', '۵' => '5',
+            '٦' => '6', '۶' => '6',
+            '٧' => '7', '۷' => '7',
+            '٨' => '8', '۸' => '8',
+            '٩' => '9', '۹' => '9',
+        ));
     }
 
     /**

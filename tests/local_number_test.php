@@ -104,8 +104,12 @@ foreach (array(array('965', '966', '98', '971', '44'), array()) as $cov) {
     check('0551234567', '966551234567', '966', $cov);
 }
 check('+44 7700900123', '447700900123');
-// Empty coverage: a long foreign number gets the default code as before, and is then refused.
-check('+44 7700900123', '', '965', array());
+// Empty coverage: + or 00 keeps its own country code.
+check('+44 7700900123', '447700900123', '965', array());
+foreach (array('+4522000000', '004522000000', ' (+45) 22000000') as $n) {
+    check($n, '4522000000', '965', array('965', '45'));
+}
+check('+22000000', '22000000', '965', array('965', '20'));
 check('96550000000', '96550000000', '965', array());
 check('1000000000', '201000000000', '20', array('965', '20'));
 check('1000000000', '201000000000', '20', array());
