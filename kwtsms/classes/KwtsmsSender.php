@@ -100,6 +100,10 @@ class KwtsmsSender
             if (strlen($normalized) <= 9) {
                 $normalized = $defaultCountry . $normalized;
                 KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
+            } elseif (!self::hasCountryPrefix($normalized, $coverage) && strpos($normalized, (string) $defaultCountry) !== 0) {
+                // Some countries have local numbers of 10 digits or more.
+                $normalized = $defaultCountry . $normalized;
+                KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
             }
 
             // 3. Verify: country-specific length + coverage check
@@ -348,6 +352,24 @@ class KwtsmsSender
         }
 
         return null;
+    }
+
+    /**
+     * Check if a phone number starts with any known country prefix.
+     *
+     * @param string $phone    Normalized phone
+     * @param array  $coverage List of country codes
+     *
+     * @return bool
+     */
+    private static function hasCountryPrefix($phone, array $coverage)
+    {
+        foreach ($coverage as $prefix) {
+            if (strpos($phone, (string) $prefix) === 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
