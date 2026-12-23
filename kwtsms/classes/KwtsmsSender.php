@@ -81,7 +81,7 @@ class KwtsmsSender
             $phones = array($phones);
         }
 
-        $defaultCountry = Configuration::get('KWTSMS_DEFAULT_COUNTRY_CODE');
+        $defaultCountry = Configuration::get('KWTSMS_DEFAULT_COUNTRY_CODE') ?: '965';
         $coverage = self::getCoverageList();
 
         $validPhones = array();
@@ -96,9 +96,9 @@ class KwtsmsSender
                 continue;
             }
 
-            // Prepend default country code if no recognized prefix
-            if ($defaultCountry && !self::hasCountryPrefix($normalized, $coverage)) {
-                $normalized = $defaultCountry . ltrim($normalized, '0');
+            // Local numbers can start like a country code, so decide by length.
+            if (strlen($normalized) <= 9) {
+                $normalized = $defaultCountry . $normalized;
                 KwtsmsLogger::debug('normalize', 'Prepended default country: ' . $phone . ' -> ' . $normalized);
             }
 
@@ -348,24 +348,6 @@ class KwtsmsSender
         }
 
         return null;
-    }
-
-    /**
-     * Check if a phone number starts with any known country prefix.
-     *
-     * @param string $phone    Normalized phone
-     * @param array  $coverage List of country codes
-     *
-     * @return bool
-     */
-    private static function hasCountryPrefix($phone, array $coverage)
-    {
-        foreach ($coverage as $prefix) {
-            if (strpos($phone, (string) $prefix) === 0) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /**
