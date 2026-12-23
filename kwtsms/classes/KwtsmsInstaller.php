@@ -46,9 +46,55 @@ class KwtsmsInstaller
      */
     public function uninstall()
     {
+        self::removeOldLogFiles();
+
         return $this->uninstallDatabase()
             && $this->uninstallConfiguration()
             && $this->uninstallTab();
+    }
+
+    /**
+     * kwtsms.log files written by versions before 1.0.3. The file landed in the folder of the PHP script
+     * that ran: shop root, back office folder, or the folder of a payment module.
+     *
+     * @return array paths of files that still hold data
+     */
+    public static function findOldLogFiles()
+    {
+        $root = rtrim(_PS_ROOT_DIR_, '/\\');
+        $modules = rtrim(_PS_MODULE_DIR_, '/\\');
+        $files = array();
+        foreach (array($root, $root . '/*', $modules . '/*', $modules . '/*/*') as $dir) {
+            foreach ((array) glob($dir . '/kwtsms.log') as $file) {
+                if (is_file($file) && filesize($file) > 0) {
+                    $files[] = $file;
+                }
+            }
+        }
+
+        return array_values(array_unique($files));
+    }
+
+    /**
+     * Delete the old log files. A file that cannot be deleted is emptied.
+     *
+     * @return array paths of files that still hold data
+     */
+    public static function removeOldLogFiles()
+    {
+        foreach (self::findOldLogFiles() as $file) {
+            if (!@unlink($file)) {
+                @file_put_contents($file, '');
+            }
+        }
+        clearstatcache();
+
+        $left = self::findOldLogFiles();
+        foreach ($left as $file) {
+            PrestaShopLogger::addLog('kwtSMS: delete this file, it can be opened from the web: ' . $file, 3);
+        }
+
+        return $left;
     }
 
     /**

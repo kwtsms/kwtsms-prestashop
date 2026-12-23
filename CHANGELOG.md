@@ -12,6 +12,12 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-23
+
+### Changed
+
+- The module keeps its log only in the back office and writes no `kwtsms.log` file. The upgrade deletes files left by older versions; if one cannot be deleted, the module page shows its path. Please update.
+
 ## [1.0.2] - 2026-12-20
 
 ### Changed
