@@ -16,6 +16,7 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 - The Arabic back office is complete: tabs, messages, event names, and the Help page. Right-to-left layout on all tabs.
 - The connection message shows the reason that kwtSMS gives.
+- Names in SMS are sent without links and are cut to 30 characters.
 
 ### Fixed
 

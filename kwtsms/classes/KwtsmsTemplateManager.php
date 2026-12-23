@@ -51,6 +51,14 @@ class KwtsmsTemplateManager
         }
 
         // Replace placeholders
+        // Buyers type their own name: no link may leave under the shop's Sender ID
+        if (isset($placeholders['{customer_name}'])) {
+            $placeholders['{customer_name}'] = self::cleanName($placeholders['{customer_name}']);
+        }
+        if (isset($placeholders['{product_name}'])) {
+            $placeholders['{product_name}'] = self::cleanTitle($placeholders['{product_name}']);
+        }
+
         $message = str_replace(
             array_keys($placeholders),
             array_values($placeholders),
@@ -58,6 +66,52 @@ class KwtsmsTemplateManager
         );
 
         return $message;
+    }
+
+    /**
+     * Person or company name for a placeholder: link characters removed, 30 characters at most.
+     *
+     * @param string $name
+     *
+     * @return string
+     */
+    public static function cleanName($name)
+    {
+        return self::cleanValue(preg_replace('/[<>\/\\\\:.\x00-\x1f\x7f]+/u', ' ', (string) $name), 30);
+    }
+
+    /**
+     * Product name for a placeholder: links removed, decimals such as "1.5" stay, 60 characters at most.
+     *
+     * @param string $title
+     *
+     * @return string
+     */
+    public static function cleanTitle($title)
+    {
+        $title = preg_replace(
+            array('/[<>\\\\\x00-\x1f\x7f]+/u', '#://|/#u', '/(?<=[\p{L}\p{M}])\.(?=[\p{L}\p{N}])|(?<=\p{N})\.(?=\p{L})/u'),
+            ' ',
+            (string) $title
+        );
+
+        return self::cleanValue($title, 60);
+    }
+
+    /**
+     * Collapse spaces and cut by characters, never by bytes.
+     *
+     * @param string|null $value
+     * @param int $max
+     *
+     * @return string
+     */
+    private static function cleanValue($value, $max)
+    {
+        $value = trim((string) preg_replace('/[\s\p{Z}]+/u', ' ', (string) $value));
+        preg_match('/^.{0,' . (int) $max . '}/u', $value, $match);
+
+        return isset($match[0]) ? trim($match[0]) : '';
     }
 
     /**
