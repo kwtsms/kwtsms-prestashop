@@ -29,6 +29,8 @@ jobs:
           # 9.2 (current release) added; weekly upstream check, compat
           - ps: "9.2"
             live: false
+          - ps: "9.2-8.5"
+            live: true
           - ps: "9.0"
             live: true
           - ps: "8.2"
@@ -87,7 +89,8 @@ jobs:
         run: |
           if [ -z "$KWTSMS_USERNAME" ] || [ -z "$KWTSMS_TEST_NUMBER" ]; then echo "No credentials (fork?): skipped"; exit 0; fi
           docker cp .github/ci/live-send.php web:/tmp/live-send.php
-          docker exec -u www-data -e KWTSMS_USERNAME -e KWTSMS_PASSWORD -e KWTSMS_TEST_NUMBER web php /tmp/live-send.php
+          docker exec -u www-data -e KWTSMS_USERNAME -e KWTSMS_PASSWORD -e KWTSMS_TEST_NUMBER web php -d error_reporting=-1 -d display_errors=1 /tmp/live-send.php 2>&1 | tee live.txt
+          ! grep -iE "(deprecated|warning|notice).*kwtsms" live.txt
 
       - name: Container log on failure
         if: failure()
