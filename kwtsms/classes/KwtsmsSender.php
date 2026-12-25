@@ -187,7 +187,7 @@ class KwtsmsSender
                 $batchId = self::generateUuid();
             }
 
-            $apiResult = $gateway->send($phoneString, $cleanedMessage);
+            $apiResult = $gateway->send($phoneString, $cleanedMessage, $eventType !== 'gateway_test');
             // the account's own test mode queues the message too
             $testMode = $testMode || !empty($apiResult['test']) ? 1 : 0;
 

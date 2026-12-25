@@ -22,6 +22,15 @@ use KwtSMS\KwtSMS;
 
 class KwtsmsGateway
 {
+    /** Longest time in seconds for one call while a shopper waits for the page. */
+    const SHOPPER_TIMEOUT = 5;
+
+    /** After a call without an answer, no new call for a shopper for this many seconds. */
+    const SILENT_SECONDS = 60;
+
+    /** @var int Time of the last call without an answer */
+    private static $silentSince = 0;
+
     /** @var KwtSMS|null */
     private $client;
 
@@ -270,18 +279,30 @@ class KwtsmsGateway
      *
      * @param string|array $mobile Phone number(s)
      * @param string       $message SMS content
+     * @param bool         $shopperWaits True when a shopper waits for the page
      *
      * @return array API response
      */
-    public function send($mobile, $message)
+    public function send($mobile, $message, $shopperWaits = false)
     {
+        if ($shopperWaits && time() - self::$silentSince < self::SILENT_SECONDS) {
+            return array('result' => 'ERROR', 'code' => 'NOT_TRIED', 'description' => 'Not sent: kwtSMS did not answer the call before.');
+        }
+
         $client = $this->getClient();
         if (!$client) {
             return array('result' => 'ERROR', 'code' => 'LOCAL', 'description' => 'Gateway not configured');
         }
 
         try {
+            if ($shopperWaits) {
+                $client->setTimeout(self::SHOPPER_TIMEOUT);
+            }
             $result = $client->send($mobile, $message);
+            if ($shopperWaits) {
+                $noAnswer = isset($result['code']) && in_array($result['code'], array('UNKNOWN_OUTCOME', 'ERR999'), true);
+                self::$silentSince = $noAnswer ? time() : 0;
+            }
         } catch (\Exception $e) {
             KwtsmsLogger::debug('gateway_send', 'Exception: ' . $e->getMessage());
             return array('result' => 'ERROR', 'code' => 'EXCEPTION', 'description' => $e->getMessage());
