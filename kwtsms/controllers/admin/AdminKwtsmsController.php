@@ -76,6 +76,7 @@ class AdminKwtsmsController extends ModuleAdminController
             'current_tab' => $currentTab,
             'tab_content' => '',
             'module_version' => $this->module->version,
+            'login_refused' => KwtsmsGateway::loginRefused(),
             'kwtsms_rtl'  => (bool) $this->context->language->is_rtl,
             'admin_link'  => $this->context->link->getAdminLink('AdminKwtsms'),
             'module_dir'  => _PS_MODULE_DIR_ . 'kwtsms/',

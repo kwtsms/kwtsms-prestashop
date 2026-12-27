@@ -12,6 +12,11 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- A notice shows on all kwtSMS tabs when kwtSMS refuses the saved API username or API password.
+- The Refresh button on the Dashboard gets the new balance.
+
 ## [1.1.0] - 2026-12-28
 
 ### Changed
