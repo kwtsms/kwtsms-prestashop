@@ -241,3 +241,5 @@ $_MODULE['<{kwtsms}prestashop>help_b3908e2c6958bfccff86f30f11ac3e1b'] = 'أوق�
 $_MODULE['<{kwtsms}prestashop>help_34b6cd75171affba6957e308dcbd92be'] = 'الإصدار';
 $_MODULE['<{kwtsms}prestashop>gateway_98b30655fe2bcf23512b77a96af27c8a'] = 'مثال: 965XXXXXXXX';
 $_MODULE['<{kwtsms}prestashop>settings_0e6e3f4304b37c7d892eee6e256ea919'] = 'مثال: 965XXXXXXXX, 965XXXXXXXX';
+$_MODULE['<{kwtsms}prestashop>dashboard_6e9bb9cb6739df571abe848991ce18ad'] = 'رفضت kwtSMS اسم المستخدم أو كلمة السر لبوابة الإرسال. لا تُرسل أي رسالة. أدخلهما مرة أخرى في تبويب البوابة، ثم اضغط اتصال.';
+$_MODULE['<{kwtsms}prestashop>dashboard_926dec9494209cb088b4962509df1a91'] = 'البوابة';

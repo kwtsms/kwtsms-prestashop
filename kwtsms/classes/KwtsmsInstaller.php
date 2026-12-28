@@ -184,6 +184,7 @@ class KwtsmsInstaller
             'KWTSMS_SENDER_ID',
             'KWTSMS_DEFAULT_COUNTRY_CODE',
             'KWTSMS_GATEWAY_CONNECTED',
+            'KWTSMS_LOGIN_REFUSED',
             'KWTSMS_GATEWAY_ENABLED',
             'KWTSMS_TEST_MODE',
             'KWTSMS_DEBUG_MODE',

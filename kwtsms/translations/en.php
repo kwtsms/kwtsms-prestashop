@@ -200,3 +200,5 @@ $_MODULE['<{kwtsms}prestashop>help_a81cb5a760c4e4f16ed31f96a7523cb1'] = 'Gateway
 $_MODULE['<{kwtsms}prestashop>help_d3727200e6f13c5220d3fe3dca2aeff6'] = 'Integration Settings';
 $_MODULE['<{kwtsms}prestashop>help_d77a7d8c5bacbf49421678219c4d6db9'] = 'SMS Templates';
 $_MODULE['<{kwtsms}prestashop>help_1a03b54f73d365dba28d84198422f6b9'] = 'View Logs';
+$_MODULE['<{kwtsms}prestashop>dashboard_6e9bb9cb6739df571abe848991ce18ad'] = 'kwtSMS refused the saved API username or API password. No SMS is sent. Enter them again on the Gateway tab, then click Connect.';
+$_MODULE['<{kwtsms}prestashop>dashboard_926dec9494209cb088b4962509df1a91'] = 'Gateway';
