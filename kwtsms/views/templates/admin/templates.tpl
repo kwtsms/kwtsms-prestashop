@@ -115,7 +115,7 @@
                 {/if}
               </td>
               <td>
-                <small>{$tpl.content_en|truncate:80:'...'|escape:'html':'UTF-8'}</small>
+                <small><bdi>{$tpl.content_en|truncate:80:'...'|escape:'html':'UTF-8'}</bdi></small>
               </td>
               <td>
                 <a href="{$admin_link|escape:'html':'UTF-8'}&amp;tab=templates&amp;edit_template={$tpl.id_kwtsms_template|intval}"

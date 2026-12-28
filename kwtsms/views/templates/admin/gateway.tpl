@@ -97,7 +97,7 @@
         <div class="col-md-6">
           <div class="form-group">
             <label for="kwtsms_country_code">{l s='Default Country Code' mod='kwtsms'}</label>
-            <select id="kwtsms_country_code" name="kwtsms_country_code" class="form-control">
+            <select dir="ltr" id="kwtsms_country_code" name="kwtsms_country_code" class="form-control">
               {if $coverage_codes|@count == 0}
                 <option value="{$current_country_code|escape:'html':'UTF-8'}">+{$current_country_code|escape:'html':'UTF-8'}</option>
               {else}
@@ -131,7 +131,7 @@
                      {if $test_mode} checked="checked"{/if} />
               {l s='Test Mode' mod='kwtsms'}
             </label>
-            <p class="help-block">{l s='Sends via the API with test=1. Credits are recoverable.' mod='kwtsms'}</p>
+            <p class="help-block">{l s='Messages go to the queue in your kwtSMS account and are not delivered. Delete them there to get the credits back.' mod='kwtsms'}</p>
           </div>
         </div>
         <div class="col-md-4">
@@ -202,8 +202,8 @@
     {if isset($test_result)}
       {if $test_result.success}
         <div class="alert alert-success">
-          <i class="icon-check"></i> {l s='Test SMS sent successfully!' mod='kwtsms'}
-          {if $test_result.msg_id} {l s='Message ID:' mod='kwtsms'} <strong>{$test_result.msg_id|escape:'html':'UTF-8'}</strong>{/if}
+          <i class="icon-check"></i> {if !empty($test_result.test)}{l s='Test Mode: the message is in the queue of your kwtSMS account and is not delivered to the phone.' mod='kwtsms'}{else}{l s='Test SMS sent successfully!' mod='kwtsms'}{/if}
+          {if $test_result.msg_id}<br />{l s='Message ID:' mod='kwtsms'} <strong><bdi>{$test_result.msg_id|escape:'html':'UTF-8'}</bdi></strong>{/if}
         </div>
       {else}
         <div class="alert alert-danger">
@@ -223,7 +223,7 @@
             {* placeholder 965XXXXXXXX replaces sample mobile numbers that belong to real people *}
             <input type="text" id="test_phone" name="test_phone"
                    class="form-control"
-                   placeholder="e.g. 965XXXXXXXX"
+                   placeholder="{l s='e.g. 965XXXXXXXX' mod='kwtsms'}"
                    value="{if isset($test_phone)}{$test_phone|escape:'html':'UTF-8'}{/if}" />
           </div>
         </div>

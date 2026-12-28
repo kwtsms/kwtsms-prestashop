@@ -57,6 +57,11 @@ $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_9bafc2ec1cb5317f047962fa04f4
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_d0f2babdc19002ebf7b548e569294bce'] = 'Failed to save template.';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_792693513a5f7cc85d95a51720b7fbdd'] = 'All logs have been cleared.';
 $_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_1772fbb5207afbb9dbdc5ebbac4a1207'] = 'Failed to clear logs.';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_d4ae0c5e936c61aa636e64d0aabfe870'] = 'No valid phone numbers';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_443cb018c0a705abb4a1ecff420d5163'] = 'Empty message after cleaning';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_0ad65cbc4d03853ca7480de444d3908f'] = 'Gateway not connected';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_a114e24825a0925da8c8e5cff3d0ba1b'] = 'Gateway disabled';
+$_MODULE['<{kwtsms}prestashop>adminkwtsmscontroller_650407935fe76deebe7bf445551d0ec6'] = 'Zero balance';
 
 // dashboard.tpl
 $_MODULE['<{kwtsms}prestashop>dashboard_f107eef8f8af9e1478a8cf1e56dae6ef'] = 'SMS Gateway for PrestaShop';
@@ -100,7 +105,8 @@ $_MODULE['<{kwtsms}prestashop>gateway_18d35ff8d3743a45042b88c0fa2b5743'] = 'Phon
 $_MODULE['<{kwtsms}prestashop>gateway_5d3f9b0a59007e5344bf25d7fbbcfa30'] = 'Enable SMS Sending';
 $_MODULE['<{kwtsms}prestashop>gateway_3a6d63d9403e9fac097d5906eb739d56'] = 'Master switch. When off, no SMS will be sent.';
 $_MODULE['<{kwtsms}prestashop>gateway_03a36f89aad8dd8286bc5fe6692cbbeb'] = 'Test Mode';
-$_MODULE['<{kwtsms}prestashop>gateway_df986175dc8c576d4f2b3b649af2e333'] = 'Sends via the API with test=1. Credits are recoverable.';
+$_MODULE['<{kwtsms}prestashop>gateway_840abea15c4efbbe48447e9a39fbdcf3'] = 'Messages go to the queue in your kwtSMS account and are not delivered. Delete them there to get the credits back.';
+$_MODULE['<{kwtsms}prestashop>gateway_10ccede88d48bc16416b02f2a8f3832d'] = 'Test Mode: the message is in the queue of your kwtSMS account and is not delivered to the phone.';
 $_MODULE['<{kwtsms}prestashop>gateway_a82c4ea6352017b8cbe19837e6f2a4af'] = 'Debug Mode';
 $_MODULE['<{kwtsms}prestashop>gateway_c22c01e4cc14886b34574abb0ff56d25'] = 'Logs detailed pipeline steps to the Logs tab.';
 $_MODULE['<{kwtsms}prestashop>gateway_08580e93520802cb11555ba3d1a7b842'] = 'Save Configuration';

@@ -37,7 +37,7 @@ class Kwtsms extends Module
     {
         $this->name = 'kwtsms';
         $this->tab = 'advertising_marketing';
-        $this->version = '1.0.3';
+        $this->version = '1.1.0';
         $this->author = 'kwtSMS';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = array('min' => '8.0.0', 'max' => '9.99.99');
@@ -129,16 +129,29 @@ class Kwtsms extends Module
                 return null;
             }
 
+            // The first status of a new order: the customer already gets the order SMS.
+            if (Db::getInstance()->getValue('SELECT `active` FROM `' . _DB_PREFIX_ . 'kwtsms_integration` WHERE `integration_key` = "order_placed"')
+                && !Db::getInstance()->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'order_history` WHERE `id_order` = ' . $idOrder, false)
+            ) {
+                return null;
+            }
+
             $customer = new Customer($order->id_customer);
             if (!Validate::isLoadedObject($customer)) {
                 return null;
+            }
+
+            // PrestaShop passes the name as text or as a list per language, so read it again.
+            $status = new OrderState((int) $newOrderStatus->id, (int) $customer->id_lang);
+            if (!$status->name) {
+                $status = new OrderState((int) $newOrderStatus->id, (int) Configuration::get('PS_LANG_DEFAULT'));
             }
 
             return array(
                 'placeholders' => array(
                     '{customer_name}' => $customer->firstname . ' ' . $customer->lastname,
                     '{order_ref}' => $order->reference,
-                    '{order_status}' => $newOrderStatus->name[$customer->id_lang] ?? $newOrderStatus->name[Configuration::get('PS_LANG_DEFAULT')],
+                    '{order_status}' => $status->name,
                 ),
                 'id_customer' => (int) $customer->id,
                 'id_order' => (int) $order->id,

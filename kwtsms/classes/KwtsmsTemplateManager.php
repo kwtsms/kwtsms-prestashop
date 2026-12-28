@@ -51,6 +51,14 @@ class KwtsmsTemplateManager
         }
 
         // Replace placeholders
+        // Buyers type their own name: no link may leave under the shop's Sender ID
+        if (isset($placeholders['{customer_name}'])) {
+            $placeholders['{customer_name}'] = self::cleanName($placeholders['{customer_name}']);
+        }
+        if (isset($placeholders['{product_name}'])) {
+            $placeholders['{product_name}'] = self::cleanTitle($placeholders['{product_name}']);
+        }
+
         $message = str_replace(
             array_keys($placeholders),
             array_values($placeholders),
@@ -58,6 +66,73 @@ class KwtsmsTemplateManager
         );
 
         return $message;
+    }
+
+    /**
+     * Person or company name for a placeholder: link characters removed, 30 characters at most.
+     *
+     * @param string $name
+     *
+     * @return string
+     */
+    public static function cleanName($name)
+    {
+        return self::cleanValue(preg_replace('/[<>\/\\\\:.;#\x00-\x1f\x7f]+/u', ' ', self::undisguise((string) $name)), 30);
+    }
+
+    /**
+     * Product name for a placeholder: links removed, decimals such as "1.5" stay, 60 characters at most.
+     *
+     * @param string $title
+     *
+     * @return string
+     */
+    public static function cleanTitle($title)
+    {
+        $title = preg_replace(
+            array('/[<>\\\\\x00-\x1f\x7f]+/u', '#://|/#u', '/(?<=[\p{L}\p{M}])\.(?=[\p{L}\p{N}])|(?<=\p{N})\.(?=\p{L})/u'),
+            ' ',
+            self::undisguise((string) $title)
+        );
+
+        return self::cleanValue($title, 60);
+    }
+
+    /**
+     * Undo what the gateway would undo later: entities and invisible characters that hide a link.
+     *
+     * @param string $value
+     * @return string
+     */
+    private static function undisguise($value)
+    {
+        $value = preg_match('/^.{0,500}/us', $value, $match) ? $match[0] : '';
+        do {
+            $before = $value;
+            // The message cleaner and the template run after this: what they remove must not hide a link either.
+            $value = \KwtSMS\MessageUtils::clean_message((string) preg_replace('/[<>{}]+/', ' ', $value));
+            $value = (string) preg_replace('/[\p{Cf}\p{So}\x{80}-\x{9F}\x{FE00}-\x{FE0F}\x{20E3}\x{2600}-\x{27BF}\x{1F000}-\x{1FAFF}]+/u', '', $value);
+            $value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        } while ($value !== $before);
+        $value = (string) preg_replace('/[\x{3002}\x{FF0E}\x{FF61}\x{2024}]/u', '.', $value);
+
+        return (string) preg_replace('/&(?=#|amp;|$)/i', ' ', $value);
+    }
+
+    /**
+     * Collapse spaces and cut by characters, never by bytes.
+     *
+     * @param string|null $value
+     * @param int $max
+     *
+     * @return string
+     */
+    private static function cleanValue($value, $max)
+    {
+        $value = trim((string) preg_replace('/[\s\p{Z}]+/u', ' ', (string) $value));
+        preg_match('/^.{0,' . (int) $max . '}/u', $value, $match);
+
+        return isset($match[0]) ? trim($match[0]) : '';
     }
 
     /**
