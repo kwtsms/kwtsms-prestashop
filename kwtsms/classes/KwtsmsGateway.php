@@ -22,6 +22,15 @@ use KwtSMS\KwtSMS;
 
 class KwtsmsGateway
 {
+    /** Longest time in seconds for one call while a shopper waits for the page. */
+    const SHOPPER_TIMEOUT = 5;
+
+    /** After a call without an answer, no new call for a shopper for this many seconds. */
+    const SILENT_SECONDS = 60;
+
+    /** @var int Time of the last call without an answer */
+    private static $silentSince = 0;
+
     /** @var KwtSMS|null */
     private $client;
 
@@ -96,12 +105,17 @@ class KwtsmsGateway
             KwtsmsLogger::debug('gateway_connect', 'Balance check failed: ' . $error);
             // The library names its environment variables when kwtSMS refuses the login
             $wrongLogin = strpos($error, 'KWTSMS_USERNAME') !== false;
+            // The saved login was tried again and refused: show the notice
+            if ($wrongLogin && $username === Configuration::get('KWTSMS_USERNAME') && $password === Configuration::get('KWTSMS_PASSWORD')) {
+                self::noteLogin(false);
+            }
             return array('success' => false, 'balance' => null, 'error' => $error, 'wrong_login' => $wrongLogin);
         }
 
         Configuration::updateValue('KWTSMS_USERNAME', $username);
         Configuration::updateValue('KWTSMS_PASSWORD', $password);
         Configuration::updateValue('KWTSMS_GATEWAY_CONNECTED', true);
+        self::noteLogin(true);
 
         $purchased = $tempClient->purchased();
         self::setCache('balance', json_encode(array(
@@ -146,13 +160,15 @@ class KwtsmsGateway
         }
 
         try {
-            $balance = $client->balance();
+            // verify(), not balance(): balance() hides the reason of a refusal
+            list($ok, $balance, $error) = $client->verify();
         } catch (\Exception $e) {
             KwtsmsLogger::debug('sync_balance', 'Exception: ' . $e->getMessage());
             return null;
         }
 
-        if ($balance !== null) {
+        if ($ok) {
+            self::noteLogin(true);
             $purchased = $client->purchased();
             $data = array('available' => $balance, 'purchased' => $purchased);
             self::setCache('balance', json_encode($data));
@@ -160,7 +176,38 @@ class KwtsmsGateway
             return $data;
         }
 
+        // The library names its environment variables when kwtSMS refuses the login
+        if (strpos($error, 'KWTSMS_USERNAME') !== false) {
+            self::noteLogin(false);
+        }
+        KwtsmsLogger::debug('sync_balance', 'Balance check failed: ' . $error);
+
         return null;
+    }
+
+    /**
+     * Remember if kwtSMS accepted or refused the saved login. The admin page shows a notice after a refusal.
+     *
+     * @param bool $accepted
+     *
+     * @return void
+     */
+    private static function noteLogin($accepted)
+    {
+        // Written only on a change, so a good send costs no extra query
+        if (self::loginRefused() === $accepted) {
+            Configuration::updateValue('KWTSMS_LOGIN_REFUSED', $accepted ? 0 : 1);
+        }
+    }
+
+    /**
+     * True when kwtSMS refused the saved API username or API password on the last call.
+     *
+     * @return bool
+     */
+    public static function loginRefused()
+    {
+        return (bool) Configuration::get('KWTSMS_LOGIN_REFUSED');
     }
 
     /**
@@ -270,21 +317,39 @@ class KwtsmsGateway
      *
      * @param string|array $mobile Phone number(s)
      * @param string       $message SMS content
+     * @param bool         $shopperWaits True when a shopper waits for the page
      *
      * @return array API response
      */
-    public function send($mobile, $message)
+    public function send($mobile, $message, $shopperWaits = false)
     {
+        if ($shopperWaits && time() - self::$silentSince < self::SILENT_SECONDS) {
+            return array('result' => 'ERROR', 'code' => 'NOT_TRIED', 'description' => 'Not sent: kwtSMS did not answer the call before.');
+        }
+
         $client = $this->getClient();
         if (!$client) {
             return array('result' => 'ERROR', 'code' => 'LOCAL', 'description' => 'Gateway not configured');
         }
 
         try {
+            if ($shopperWaits) {
+                $client->setTimeout(self::SHOPPER_TIMEOUT);
+            }
             $result = $client->send($mobile, $message);
+            if ($shopperWaits) {
+                $noAnswer = isset($result['code']) && in_array($result['code'], array('UNKNOWN_OUTCOME', 'ERR999'), true);
+                self::$silentSince = $noAnswer ? time() : 0;
+            }
         } catch (\Exception $e) {
             KwtsmsLogger::debug('gateway_send', 'Exception: ' . $e->getMessage());
             return array('result' => 'ERROR', 'code' => 'EXCEPTION', 'description' => $e->getMessage());
+        }
+
+        if (isset($result['result']) && $result['result'] === 'OK') {
+            self::noteLogin(true);
+        } elseif (isset($result['code']) && $result['code'] === 'ERR003') {
+            self::noteLogin(false);
         }
 
         return $result;

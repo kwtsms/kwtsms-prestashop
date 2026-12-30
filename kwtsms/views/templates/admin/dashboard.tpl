@@ -230,6 +230,13 @@
     </ul>
   </div>
 
+  {if $login_refused}
+    <div class="alert alert-danger" id="kwtsms-login-refused">
+      {l s='kwtSMS refused the saved API username or API password. No SMS is sent. Enter them again on the Gateway tab, then click Connect.' mod='kwtsms'}
+      <a href="{$admin_link}&amp;tab=gateway">{l s='Gateway' mod='kwtsms'}</a>
+    </div>
+  {/if}
+
   {* Dashboard-only status and stats cards *}
   {if $current_tab == 'dashboard'}
 
@@ -242,7 +249,7 @@
         <div class="panel">
           <div class="panel-heading">{l s='Connection' mod='kwtsms'}</div>
           <div class="panel-body">
-            {if $gateway_connected}
+            {if $gateway_connected && !$login_refused}
               <span class="status-value"><span class="label-kwtsms-ok">{l s='Connected' mod='kwtsms'}</span></span>
             {else}
               <span class="status-value"><span class="label-kwtsms-err">{l s='Disconnected' mod='kwtsms'}</span></span>
@@ -291,7 +298,7 @@
               <span class="status-sub">{l s='Never synced' mod='kwtsms'}</span>
             {/if}
             <div class="kwtsms-refresh-area">
-              <a href="{$admin_link}&amp;tab=dashboard&amp;action=refresh_balance&amp;token={$smarty.get.token}"
+              <a href="{$admin_link|escape:'html':'UTF-8'}&amp;tab=gateway&amp;action=refresh_balance&amp;submitKwtsms=1"
                  class="btn btn-default btn-xs">
                 <i class="icon-refresh"></i> {l s='Refresh' mod='kwtsms'}
               </a>

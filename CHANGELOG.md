@@ -12,6 +12,15 @@ All notable changes to the kwtSMS PrestaShop module are documented in this file.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-30
+
+### Changed
+
+- A notice shows on all kwtSMS tabs when kwtSMS refuses the saved API username or API password.
+- The Refresh button on the Dashboard gets the new balance.
+- Checkout and account pages wait at most 5 seconds for kwtSMS.
+- PHP 8.5 is supported.
+
 ## [1.1.0] - 2026-12-28
 
 ### Changed

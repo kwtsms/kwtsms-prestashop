@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      {if $gateway_connected}
+      {if $gateway_connected && !$login_refused}
         <div class="alert alert-success" style="margin-top: 10px;">
           <i class="icon-check"></i> {l s='Connected. Balance:' mod='kwtsms'} <strong>{$balance|string_format:"%.2f"}</strong> {l s='credits.' mod='kwtsms'}
         </div>
